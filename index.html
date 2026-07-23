@@ -1,1173 +1,1434 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>الامبراطور - أيمن أبوزيد</title>
-
-  <meta property="og:title" content="السيرة الذاتية - أيمن أبوزيد">
-  <meta property="og:description" content="ملف شخصي أيمن أبوزيد (الامبراطور)">
-  <meta property="og:image" content="as100k.jpg">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="as100k.jpg" type="image/jpeg">
-
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    :root {
-      --primary-color: #00ff00;
-      --secondary-color: #ff3366;
-      --accent-color: #8822ff;
-      --dark-bg: #0a0a0a;
-      --card-bg: rgba(20, 20, 30, 0.7);
-      --circle-size: min(380px, 70vw, 70vh);
-      --icon-radius: calc(var(--circle-size) / 2.2);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
-      background-color: var(--dark-bg);
-      color: #fff;
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-      background-image: 
-        radial-gradient(circle at 20% 30%, rgba(0, 255, 0, 0.05) 0%, transparent 20%),
-        radial-gradient(circle at 80% 70%, rgba(136, 34, 255, 0.05) 0%, transparent 20%),
-        radial-gradient(circle at 40% 80%, rgba(255, 51, 102, 0.05) 0%, transparent 20%);
-    }
-
-    .scene {
-      width: 100%;
-      min-height: 100vh;
-      position: relative;
-      padding-top: 20px;
-      padding-bottom: 40px;
-    }
-
-    header {
-      text-align: center;
-      padding: 20px 20px 10px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .profile-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 25px;
-      margin-bottom: 20px;
-      position: relative;
-      flex-direction: column;
-    }
-
-    #profile-img {
-      max-width: 180px;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 50%;
-      box-shadow: 0 0 30px var(--primary-color), inset 0 0 20px rgba(0, 255, 0, 0.3);
-      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      border: 3px solid transparent;
-      background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color)) border-box;
-      position: relative;
-      z-index: 2;
-    }
-
-    #profile-img:hover {
-      transform: rotateY(20deg) scale(1.08);
-      box-shadow: 0 0 50px var(--primary-color), inset 0 0 30px rgba(0, 255, 0, 0.5);
-    }
-
-    h1 {
-      font-size: clamp(1.5rem, 5vw, 2rem);
-      margin-bottom: 10px;
-      color: #fff;
-      text-shadow: 0 0 10px var(--primary-color), 0 0 20px rgba(0, 255, 0, 0.5);
-      position: relative;
-      display: inline-block;
-      padding: 0 20px;
-    }
-
-    h1::before,
-    h1::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 30px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--primary-color));
-      transform: translateY(-50%);
-    }
-
-    h1::before {
-      right: -20px;
-      background: linear-gradient(90deg, var(--primary-color), transparent);
-    }
-
-    h1::after {
-      left: -20px;
-    }
-
-    .description {
-      text-align: center;
-      padding: 20px;
-      margin: 20px auto;
-      max-width: 700px;
-      background: var(--card-bg);
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0, 255, 0, 0.2), inset 0 0 20px rgba(0, 255, 0, 0.1);
-      font-size: clamp(0.9rem, 2.5vw, 1rem);
-      line-height: 1.8;
-      border: 1px solid rgba(0, 255, 0, 0.2);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-      z-index: 10;
-    }
-
-    .description::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
-      animation: borderGlow 3s infinite linear;
-    }
-
-    @keyframes borderGlow {
-      0%, 100% { opacity: 0.7; }
-      50% { opacity: 1; }
-    }
-
-    /* تصميم أزرار التواصل */
-    .contact-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin: 30px auto;
-      max-width: 900px;
-      padding: 0 15px;
-      z-index: 10;
-      position: relative;
-    }
-
-    .contact-btn {
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 15px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      min-width: 180px;
-      justify-content: center;
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      position: relative;
-      overflow: hidden;
-      z-index: 2;
-      backdrop-filter: blur(5px);
-    }
-
-    .contact-btn::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(100%);
-      transition: transform 0.4s ease;
-      z-index: -1;
-    }
-
-    .contact-btn:hover::before {
-      transform: translateY(0);
-    }
-
-    .contact-btn i {
-      font-size: 1.3rem;
-      transition: transform 0.3s;
-    }
-
-    .contact-btn:hover i {
-      transform: scale(1.2) rotate(10deg);
-    }
-
-    .projects-btn { background: linear-gradient(135deg, rgba(255, 153, 51, 0.9), rgba(255, 102, 0, 0.9)); box-shadow: 0 5px 25px rgba(255, 153, 51, 0.5); border: 1px solid rgba(255, 153, 51, 0.3); }
-    .services-btn { background: linear-gradient(135deg, rgba(51, 204, 51, 0.9), rgba(0, 153, 0, 0.9)); box-shadow: 0 5px 25px rgba(51, 204, 51, 0.5); border: 1px solid rgba(51, 204, 51, 0.3); }
-    .whatsapp-btn { background: linear-gradient(135deg, rgba(37, 211, 102, 0.9), rgba(18, 140, 126, 0.9)); box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5); border: 1px solid rgba(37, 211, 102, 0.3); }
-    .telegram-btn { background: linear-gradient(135deg, rgba(0, 136, 204, 0.9), rgba(0, 85, 128, 0.9)); box-shadow: 0 5px 25px rgba(0, 136, 204, 0.5); border: 1px solid rgba(0, 136, 204, 0.3); }
-
-    .contact-btn:hover {
-      transform: translateY(-8px) scale(1.03);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-    }
-
-    /* تصميم دائرة الأيقونات المتساوية - تم إصلاح التداخل */
-    .social-circle {
-      position: relative;
-      width: 100%;
-      min-height: 400px;
-      margin: 20px auto;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px 0;
-    }
-
-    .circle-container {
-      position: relative;
-      width: var(--circle-size);
-      height: var(--circle-size);
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .orbit-ring {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 2px solid rgba(0, 255, 0, 0.2);
-      box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.1);
-      animation: rotateRing 20s linear infinite;
-    }
-
-    @keyframes rotateRing {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .center-core {
-      position: absolute;
-      width: clamp(60px, 15vw, 80px);
-      height: clamp(60px, 15vw, 80px);
-      background: radial-gradient(circle, var(--primary-color), transparent 70%);
-      border-radius: 50%;
-      box-shadow: 0 0 50px var(--primary-color);
-      animation: pulse 3s infinite alternate;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-
-    .center-core i {
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      color: #000;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 0.8; }
-      100% { transform: scale(1.1); opacity: 1; }
-    }
-
-    /* الأيقونات على الدائرة - إصلاح التوزيع */
-    .circle-icon {
-      position: absolute;
-      width: clamp(55px, 13vw, 70px);
-      height: clamp(55px, 13vw, 70px);
-      border-radius: 50%;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      z-index: 3;
-      cursor: pointer;
-      left: 50%;
-      top: 50%;
-      margin-left: calc(clamp(55px, 13vw, 70px) / -2);
-      margin-top: calc(clamp(55px, 13vw, 70px) / -2);
-    }
-
-    .circle-icon a {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      text-decoration: none;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 0 10px var(--icon-color);
-    }
-
-    /* أيقونات Font Awesome داخل الدائرة */
-    .circle-icon i {
-      font-size: clamp(28px, 6vw, 40px);
-      transition: all 0.3s ease;
-      filter: drop-shadow(0 0 5px currentColor);
-      color: var(--icon-color);
-    }
-
-    /* ألوان مختلفة لكل أيقونة */
-    .circle-icon:nth-child(3) { --icon-color: #ff0000; }      /* YouTube */
-    .circle-icon:nth-child(4) { --icon-color: #25d366; }      /* WhatsApp */
-    .circle-icon:nth-child(5) { --icon-color: #ffffff; }      /* GitHub */
-    .circle-icon:nth-child(6) { --icon-color: #0088cc; }      /* Telegram */
-    .circle-icon:nth-child(7) { --icon-color: #ff9800; }      /* Blogger */
-
-    /* تأثير التوهج المتسلسل للأيقونات */
-    @keyframes iconGlowPulse {
-      0% {
-        filter: drop-shadow(0 0 2px var(--icon-color));
-        transform: scale(1);
-      }
-      50% {
-        filter: drop-shadow(0 0 20px var(--icon-color));
-        transform: scale(1.1);
-      }
-      100% {
-        filter: drop-shadow(0 0 2px var(--icon-color));
-        transform: scale(1);
-      }
-    }
-
-    .circle-icon {
-      animation: iconGlowPulse 2.5s infinite ease-in-out;
-      animation-delay: calc(var(--order) * 0.3s);
-    }
-
-    .circle-icon:hover {
-      transform: scale(1.2) !important;
-      z-index: 10;
-    }
-
-    .circle-icon:hover a {
-      background: rgba(0, 0, 0, 0.9);
-      box-shadow: 0 0 30px var(--icon-color);
-      border-color: var(--icon-color);
-    }
-
-    .circle-icon:hover i {
-      transform: scale(1.15);
-      filter: drop-shadow(0 0 15px currentColor);
-    }
-
-    /* عداد الزيارات */
-    #counter {
-      text-align: center;
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      color: #aaa;
-      margin: 20px auto;
-      background: var(--card-bg);
-      border-radius: 15px;
-      padding: 12px 20px;
-      max-width: 220px;
-      border: 1px solid rgba(0, 255, 0, 0.2);
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(5px);
-      z-index: 10;
-      position: relative;
-    }
-
-    #comments {
-      max-width: 600px;
-      margin: 0 auto 30px;
-      padding: 0 20px;
-      z-index: 10;
-      position: relative;
-    }
-
-    #comments h3, .comments-section h3 {
-      font-size: clamp(1rem, 3vw, 1.2rem);
-      margin-bottom: 15px;
-      text-align: center;
-      color: var(--primary-color);
-      text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
-    }
-
-    textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 15px;
-      border: 1px solid rgba(0, 255, 0, 0.3);
-      background: rgba(10, 10, 20, 0.7);
-      color: #fff;
-      margin: 10px 0;
-      resize: vertical;
-      min-height: 100px;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      transition: all 0.3s;
-      backdrop-filter: blur(5px);
-    }
-
-    textarea:focus {
-      box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
-      outline: none;
-      border-color: var(--primary-color);
-    }
-
-    button[type="submit"] {
-      background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 15px;
-      cursor: pointer;
-      font-weight: bold;
-      display: block;
-      margin: 15px auto;
-      transition: all 0.3s;
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      min-width: 140px;
-    }
-
-    button[type="submit"]:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(136, 34, 255, 0.5);
-    }
-
-    .comments-section {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 20px;
-      margin: 20px auto;
-      max-width: 700px;
-      border: 1px solid rgba(0, 255, 0, 0.2);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-    }
-
-    .comment-item {
-      margin-bottom: 15px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid rgba(0, 255, 0, 0.2);
-      transition: transform 0.3s;
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.2);
-    }
-
-    .comment-item:hover {
-      transform: translateY(-3px);
-      background: rgba(0, 0, 0, 0.3);
-    }
-
-    .comment-date {
-      color: #aaa;
-      font-size: 0.75rem;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .comment-text {
-      color: #fff;
-      font-size: clamp(0.85rem, 2vw, 0.95rem);
-      line-height: 1.6;
-    }
-
-    .admin-reply {
-      background-color: rgba(0, 100, 255, 0.15);
-      border-right: 3px solid #0064ff;
-      padding: 10px;
-      margin-top: 10px;
-      border-radius: 0 10px 10px 0;
-      position: relative;
-      margin-right: 15px;
-    }
-
-    .admin-reply::before {
-      content: '👑';
-      position: absolute;
-      right: -15px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.9rem;
-    }
-
-    /* زر AS */
-    .theme-switcher {
-      position: absolute;
-      left: 20px;
-      top: 10px;
-      font-size: 24px;
-      font-weight: bold;
-      color: var(--primary-color);
-      cursor: pointer;
-      background: rgba(0, 0, 0, 0.8);
-      padding: 12px 20px;
-      border-radius: 20px;
-      border: 2px solid rgba(0, 255, 0, 0.5);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 60px;
-      height: 60px;
-      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
-    }
-
-    .theme-switcher::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color), var(--primary-color));
-      border-radius: 22px;
-      z-index: -1;
-      opacity: 0.7;
-      animation: borderRotate 3s linear infinite;
-    }
-
-    @keyframes borderRotate {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .floating {
-      animation: floating 6s ease-in-out infinite;
-    }
-
-    @keyframes floating {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0px); }
-    }
-
-    .card-3d {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 18px;
-      margin: 20px auto;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(0, 255, 0, 0.3);
-      backdrop-filter: blur(10px);
-    }
-
-    /* تأثيرات الفضاء */
-    .space-char {
-      position: fixed;
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: var(--primary-color);
-      text-shadow: 0 0 10px currentColor;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      animation: floatSpace 20s linear infinite;
-    }
-
-    @keyframes floatSpace {
-      0% {
-        transform: translate(0, 100vh) rotate(0deg) scale(0.5);
-        opacity: 0;
-      }
-      5% { opacity: 1; }
-      95% { opacity: 1; }
-      100% {
-        transform: translate(calc(100vw * var(--tx)), -100px) rotate(720deg) scale(2);
-        opacity: 0;
-      }
-    }
-
-    .theme-notification {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: rgba(0, 0, 0, 0.9);
-      color: var(--primary-color);
-      padding: 12px 20px;
-      border-radius: 10px;
-      border: 1px solid var(--primary-color);
-      box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
-      z-index: 1000;
-      transform: translateY(-100px);
-      transition: transform 0.5s ease;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: clamp(0.8rem, 2vw, 0.9rem);
-    }
-
-    .theme-notification.show {
-      transform: translateY(0);
-    }
-
-    .page-frame {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(5, 5, 10, 0.98);
-      z-index: 2000;
-      display: none;
-      animation: frameFadeIn 0.4s ease-out;
-      backdrop-filter: blur(10px);
-    }
-
-    @keyframes frameFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .page-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 25px;
-      background: rgba(20, 20, 30, 0.95);
-      border-bottom: 2px solid rgba(0, 255, 0, 0.3);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .page-title {
-      font-size: clamp(1rem, 4vw, 1.2rem);
-      color: var(--primary-color);
-      text-shadow: 0 0 15px rgba(0, 255, 0, 0.7);
-    }
-
-    .close-frame {
-      background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
-      color: white;
-      border: none;
-      padding: 8px 20px;
-      border-radius: 15px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: all 0.3s;
-    }
-
-    .close-frame:hover {
-      transform: scale(1.05);
-      box-shadow: 0 5px 20px rgba(136, 34, 255, 0.5);
-    }
-
-    .page-content {
-      width: 100%;
-      height: calc(100% - 70px);
-    }
-
-    .page-content iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: white;
-    }
-
-    #matrix-canvas, #particle-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    @media (max-width: 768px) {
-      .theme-switcher {
-        width: 50px;
-        height: 50px;
-        font-size: 20px;
-        left: 15px;
-        top: 15px;
-      }
-      .contact-btn {
-        min-width: 150px;
-        padding: 10px 15px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الامبراطور - أيمن أبوزيد</title>
+    <link rel="icon" href="as100k.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== الثيمات ===== */
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff3366;
+            --accent: #8822ff;
+            --bg: #0a0a0f;
+            --card: rgba(15, 15, 30, 0.8);
+            --text: #ffffff;
+            --glow: rgba(0, 255, 136, 0.08);
+            --glow-strong: rgba(0, 255, 136, 0.18);
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --btn-bg: linear-gradient(135deg, var(--secondary), var(--accent));
+            --max-width: 820px;
+        }
+
+        [data-theme="red"] { 
+            --primary: #ff1744; 
+            --secondary: #ff9100;
+            --accent: #d500f9; 
+            --glow: rgba(255, 23, 68, 0.08); 
+            --glow-strong: rgba(255, 23, 68, 0.18);
+            --btn-bg: linear-gradient(135deg, #ff1744, #d500f9);
+        }
+        [data-theme="blue"] { 
+            --primary: #2979ff; 
+            --secondary: #00e5ff;
+            --accent: #651fff; 
+            --glow: rgba(41, 121, 255, 0.08); 
+            --glow-strong: rgba(41, 121, 255, 0.18);
+            --btn-bg: linear-gradient(135deg, #2979ff, #651fff);
+        }
+        [data-theme="white"] { 
+            --primary: #ffffff; 
+            --secondary: #90a4ae;
+            --accent: #b0bec5; 
+            --bg: #121212; 
+            --card: rgba(30, 30, 45, 0.85); 
+            --glow: rgba(255, 255, 255, 0.04); 
+            --glow-strong: rgba(255, 255, 255, 0.12);
+            --btn-bg: linear-gradient(135deg, #90a4ae, #b0bec5);
+            --text: #e0e0e0;
+        }
+        [data-theme="black"] { 
+            --primary: #00e676; 
+            --secondary: #ff4081;
+            --accent: #7c4dff; 
+            --bg: #000000; 
+            --card: rgba(10, 10, 15, 0.9); 
+            --glow: rgba(0, 230, 118, 0.08); 
+            --glow-strong: rgba(0, 230, 118, 0.18);
+            --btn-bg: linear-gradient(135deg, #00e676, #7c4dff);
+        }
+
+        /* ===== الأساسيات ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.6s, color 0.6s;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+            background-image: radial-gradient(circle at 30% 20%, var(--primary) 0%, transparent 35%),
+                              radial-gradient(circle at 70% 80%, var(--accent) 0%, transparent 35%);
+            background-blend-mode: overlay;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .scene {
+            width: 100%;
+            max-width: var(--max-width);
+            padding: 20px 16px 30px;
+            position: relative;
+        }
+
+        /* ===== زر AS ===== */
+        .as-wrapper {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 999;
+        }
+        .as-btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.85);
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s var(--transition);
+            box-shadow: 0 0 12px var(--glow-strong);
+            position: relative;
+            user-select: none;
+            letter-spacing: 0.5px;
+        }
+        .as-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary), transparent, var(--accent), transparent);
+            background-size: 300% 300%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+            animation: borderFlow 4s linear infinite;
+        }
+        .as-btn:hover::before { opacity: 0.5; }
+        .as-btn.glow-off::before { opacity: 0 !important; animation: none !important; }
+        .as-btn.pulse-glow {
+            animation: asPulse 6s ease-in-out infinite;
+        }
+        @keyframes asPulse {
+            0%, 100% { box-shadow: 0 0 12px var(--glow-strong); }
+            50% { box-shadow: 0 0 25px var(--glow-strong), 0 0 45px var(--glow); }
+        }
+        .as-btn.glow-off.pulse-glow { animation: none !important; }
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .as-btn:hover { transform: scale(1.03); }
+
+        .as-popup {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            background: rgba(10, 10, 25, 0.97);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 12px;
+            min-width: 180px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.95);
+            transition: all 0.3s var(--transition);
+            z-index: 1000;
+            pointer-events: none;
+        }
+        .as-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+        }
+        .as-popup h4 {
+            color: var(--primary);
+            font-size: 0.75rem;
+            text-align: center;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 6px;
+        }
+        .popup-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 6px 10px;
+            margin: 2px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .popup-item:hover { background: rgba(255,255,255,0.08); transform: translateX(-3px); }
+        .popup-item i { font-size: 0.9rem; color: var(--primary); width: 16px; text-align: center; }
+        .color-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-top: 4px;
+            padding: 0 4px;
+        }
+        .color-btn {
+            padding: 5px;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.65rem;
+            transition: all 0.3s;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .color-btn:hover { transform: scale(1.04); border-color: var(--primary); }
+        .color-btn.c-red { background: #ff1744; }
+        .color-btn.c-blue { background: #2979ff; }
+        .color-btn.c-white { background: #eceff1; color: #1a1a1a; text-shadow: none; }
+        .color-btn.c-black { background: #212121; }
+        .popup-divider { border: none; border-top: 1px solid rgba(255,255,255,0.05); margin: 5px 0; }
+        .lights-toggle {
+            margin-top: 4px;
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid var(--primary);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+        .lights-toggle:hover { background: rgba(255,255,255,0.08); }
+        .lights-toggle i { color: var(--primary); font-size: 0.8rem; }
+
+        /* ===== الهيدر ===== */
+        header {
+            text-align: center;
+            padding: 10px 0 5px;
+            position: relative;
+            z-index: 10;
+        }
+        .profile-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .profile-frame {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+            background-size: 300% 300%;
+            animation: frameRotate 5s linear infinite, frameFloat 7s ease-in-out infinite;
+            box-shadow: 0 0 25px var(--glow-strong), 0 0 50px var(--glow);
+            transition: all 0.6s;
+        }
+        .profile-frame.glow-off {
+            box-shadow: none !important;
+            animation: none !important;
+            background: rgba(255,255,255,0.08) !important;
+        }
+        @keyframes frameRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes frameFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        .profile-frame:hover {
+            animation: frameRotate 3s linear infinite, frameFloat 4s ease-in-out infinite;
+            transform: scale(1.04);
+        }
+        
+        #profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(0,0,0,0.3);
+            transition: all 0.4s;
+            display: block;
+        }
+        #profile-img:hover { transform: scale(1.02); }
+
+        h1 {
+            font-size: clamp(1.3rem, 3.5vw, 2rem);
+            color: var(--text);
+            text-shadow: 0 0 15px var(--glow-strong);
+            position: relative;
+            display: inline-block;
+            padding: 0 16px;
+            animation: slideUp 0.6s ease 0.2s forwards;
+            opacity: 0;
+        }
+        h1::before, h1::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 25px;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            transform: translateY(-50%);
+        }
+        h1::before { right: -30px; background: linear-gradient(90deg, var(--primary), transparent); }
+        h1::after { left: -30px; background: linear-gradient(90deg, transparent, var(--primary)); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== الوصف ===== */
+        .bio {
+            text-align: center;
+            padding: 18px 24px;
+            margin: 10px auto 15px;
+            max-width: 100%;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(12px);
+            font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+            line-height: 1.9;
+            position: relative;
+            animation: slideUp 0.6s ease 0.3s forwards;
+            opacity: 0;
+            transition: all 0.4s;
+        }
+        .bio::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary), transparent, var(--accent), transparent);
+            background-size: 300% 300%;
+            z-index: -1;
+            opacity: 0.15;
+            animation: borderFlowSlow 7s linear infinite;
+        }
+        @keyframes borderFlowSlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .bio.glow-off::after { opacity: 0 !important; animation: none !important; }
+
+        /* ===== أزرار الخدمات ===== */
+        .services-container {
+            max-width: 100%;
+            margin: 0 auto 18px;
+            padding: 0;
+            animation: slideUp 0.6s ease 0.4s forwards;
+            opacity: 0;
+            position: relative;
+        }
+        .services-container::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            opacity: 0.2;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+        .services-grid::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary), transparent, var(--accent), transparent);
+            background-size: 300% 300%;
+            z-index: -1;
+            opacity: 0.1;
+            animation: borderFlowSlow 7s linear infinite;
+        }
+        .services-grid.glow-off::before { opacity: 0 !important; animation: none !important; }
+
+        .s-btn {
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: clamp(0.75rem, 1.3vw, 0.85rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s var(--transition);
+            background: rgba(255,255,255,0.04);
+            position: relative;
+            overflow: hidden;
+        }
+        .s-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+            transform: translateY(100%);
+            transition: 0.4s;
+        }
+        .s-btn:hover::before { transform: translateY(0); }
+        .s-btn:hover { transform: translateY(-2px) scale(1.02); }
+        .s-btn i {
+            font-size: 1rem;
+            transition: all 0.3s;
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+        .s-btn:hover i { transform: scale(1.1) rotate(3deg); }
+
+        .s-btn.projects { background: linear-gradient(135deg, rgba(255,152,0,0.15), rgba(245,124,0,0.08)); border: 1px solid rgba(255,152,0,0.2); }
+        .s-btn.projects i { color: #ff9800; }
+        .s-btn.services { background: linear-gradient(135deg, rgba(76,175,80,0.15), rgba(46,125,50,0.08)); border: 1px solid rgba(76,175,80,0.2); }
+        .s-btn.services i { color: #4caf50; }
+        .s-btn.whatsapp { background: linear-gradient(135deg, rgba(37,211,102,0.15), rgba(18,140,126,0.08)); border: 1px solid rgba(37,211,102,0.2); }
+        .s-btn.whatsapp i { color: #25d366; }
+        .s-btn.telegram { background: linear-gradient(135deg, rgba(0,136,204,0.15), rgba(0,95,138,0.08)); border: 1px solid rgba(0,136,204,0.2); }
+        .s-btn.telegram i { color: #0088cc; }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.03); }
+        }
+
+        /* ===== دائرة الأيقونات ===== */
+        .icon-orbit {
+            position: relative;
+            width: 100%;
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px 0;
+            animation: slideUp 0.6s ease 0.6s forwards;
+            opacity: 0;
+        }
+        .orbit-container {
+            position: relative;
+            width: min(340px, 70vw, 70vh);
+            height: min(340px, 70vw, 70vh);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .orbit-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1.5px solid var(--primary);
+            box-shadow: 0 0 25px var(--glow);
+            animation: spinRing 35s linear infinite;
+            opacity: 0.3;
+        }
+        .orbit-ring.glow-off { box-shadow: none !important; opacity: 0.08; animation-play-state: paused; }
+        @keyframes spinRing { to { transform: rotate(360deg); } }
+
+        .orbit-center {
+            position: absolute;
+            width: clamp(55px, 13vw, 70px);
+            height: clamp(55px, 13vw, 70px);
+            background: radial-gradient(circle, var(--primary), transparent 75%);
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--glow-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: all 0.4s;
+        }
+        .orbit-center.glow-off { box-shadow: none !important; background: radial-gradient(circle, rgba(255,255,255,0.06), transparent 75%); }
+        .orbit-center i { font-size: clamp(1.4rem, 3.5vw, 2rem); color: var(--bg); text-shadow: 0 0 12px rgba(255,255,255,0.4); }
+
+        .orbit-icon {
+            position: absolute;
+            width: clamp(48px, 11vw, 62px);
+            height: clamp(48px, 11vw, 62px);
+            border-radius: 50%;
+            z-index: 3;
+            cursor: pointer;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: iconPop 0.5s ease backwards;
+        }
+        .orbit-icon a {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 0 12px var(--glow-strong);
+            transition: all 0.4s var(--transition);
+            position: relative;
+        }
+        .orbit-icon a.glow-off { box-shadow: none !important; }
+        
+        .orbit-icon .icon-glow {
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            background: var(--icon-color);
+            opacity: 0;
+            filter: blur(8px);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+        .orbit-icon:hover .icon-glow {
+            opacity: 0.35;
+            filter: blur(12px);
+        }
+        
+        /* توهج أهدأ وأبطأ للأيقونات */
+        .orbit-icon.glow-sequence {
+            animation: sequenceGlow 5s ease-in-out infinite;
+        }
+        .orbit-icon.glow-sequence:nth-child(3) { animation-delay: 0s; }
+        .orbit-icon.glow-sequence:nth-child(4) { animation-delay: 1s; }
+        .orbit-icon.glow-sequence:nth-child(5) { animation-delay: 2s; }
+        .orbit-icon.glow-sequence:nth-child(6) { animation-delay: 3s; }
+        .orbit-icon.glow-sequence:nth-child(7) { animation-delay: 4s; }
+
+        @keyframes sequenceGlow {
+            0%, 100% { 
+                filter: brightness(1) drop-shadow(0 0 3px var(--icon-color));
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25% {
+                filter: brightness(1.25) drop-shadow(0 0 15px var(--icon-color)) drop-shadow(0 0 30px var(--icon-color));
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+            50% {
+                filter: brightness(1) drop-shadow(0 0 3px var(--icon-color));
+                transform: translate(-50%, -50%) scale(1);
+            }
+            75% {
+                filter: brightness(1.2) drop-shadow(0 0 10px var(--icon-color)) drop-shadow(0 0 20px var(--icon-color));
+                transform: translate(-50%, -50%) scale(1.03);
+            }
+        }
+        
+        .orbit-icon.glow-off.glow-sequence {
+            animation: none !important;
+            filter: none !important;
+        }
+
+        .orbit-icon i {
+            font-size: clamp(22px, 5vw, 34px);
+            color: var(--icon-color);
+            filter: drop-shadow(0 0 4px currentColor);
+            transition: all 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+        .orbit-icon a.glow-off i { filter: none !important; }
+        .orbit-icon:nth-child(3) { --icon-color: #ff0000; animation-delay: 0.1s; }
+        .orbit-icon:nth-child(4) { --icon-color: #25d366; animation-delay: 0.2s; }
+        .orbit-icon:nth-child(5) { --icon-color: #ffffff; animation-delay: 0.3s; }
+        .orbit-icon:nth-child(6) { --icon-color: #0088cc; animation-delay: 0.4s; }
+        .orbit-icon:nth-child(7) { --icon-color: #ff9800; animation-delay: 0.5s; }
+
+        @keyframes iconPop {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-120deg); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+        }
+        .orbit-icon:hover {
+            transform: translate(-50%, -50%) scale(1.15) !important;
+            z-index: 10;
+        }
+        .orbit-icon:hover a {
+            background: rgba(0,0,0,0.9);
+            box-shadow: 0 0 30px var(--icon-color);
+            border-color: var(--icon-color);
+        }
+        .orbit-icon:hover i { 
+            transform: scale(1.1) rotate(5deg); 
+            filter: drop-shadow(0 0 15px currentColor);
+        }
+
+        /* ===== العداد ===== */
+        #counter {
+            text-align: center;
+            font-size: clamp(0.75rem, 1.3vw, 0.85rem);
+            margin: 8px auto 15px;
+            padding: 8px 18px;
+            max-width: 170px;
+            background: var(--card);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            backdrop-filter: blur(8px);
+            animation: slideUp 0.6s ease 0.7s forwards;
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        /* ===== التعليقات ===== */
+        .comments-wrap {
+            max-width: 100%;
+            margin: 0 auto 20px;
+            padding: 0;
+            animation: slideUp 0.6s ease 0.8s forwards;
+            opacity: 0;
+        }
+        .comments-wrap h3 {
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--primary);
+            text-shadow: 0 0 12px var(--glow-strong);
+        }
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(10,10,25,0.6);
+            color: var(--text);
+            resize: vertical;
+            min-height: 80px;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            transition: all 0.3s;
+            backdrop-filter: blur(8px);
+        }
+        textarea:focus {
+            box-shadow: 0 0 15px var(--glow-strong);
+            outline: none;
+            border-color: var(--primary);
+        }
+        .submit-btn {
+            background: var(--btn-bg);
+            color: #fff;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            display: block;
+            margin: 10px auto;
+            transition: all 0.3s;
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            min-width: 110px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .submit-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px var(--glow-strong);
+        }
+
+        .comments-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin: 12px auto 20px;
+            max-width: 100%;
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.6s ease 0.9s forwards;
+            opacity: 0;
+            transition: all 0.4s;
+        }
+        .comment-item {
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            transition: 0.3s;
+        }
+        .comment-item:hover { transform: translateY(-2px); background: rgba(0,0,0,0.2); }
+        .comment-date { color: #888; font-size: 0.65rem; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+        .comment-text { color: var(--text); font-size: clamp(0.78rem, 1.4vw, 0.85rem); line-height: 1.6; }
+        .admin-reply {
+            background: rgba(0,100,255,0.06);
+            border-right: 2px solid #0064ff;
+            padding: 6px 10px;
+            margin-top: 6px;
+            border-radius: 0 6px 6px 0;
+            margin-right: 10px;
+            position: relative;
+        }
+        .admin-reply::before { content: '👑'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; }
+
+        /* ===== إطار الصفحات ===== */
+        .page-frame {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,5,15,0.97);
+            z-index: 2000;
+            display: none;
+            animation: frameIn 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+        @keyframes frameIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+        .frame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: rgba(20,20,35,0.95);
+            border-bottom: 1px solid var(--primary);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .frame-title { font-size: clamp(0.9rem, 2vw, 1.05rem); color: var(--primary); text-shadow: 0 0 12px var(--glow-strong); }
+        .frame-close {
+            background: var(--btn-bg);
+            color: #fff;
+            border: none;
+            padding: 5px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 0.8rem;
+        }
+        .frame-close:hover { transform: scale(1.04); box-shadow: 0 4px 15px var(--glow-strong); }
+        .frame-body { width: 100%; height: calc(100% - 56px); }
+        .frame-body iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+        /* ===== الثيمات البصرية ===== */
+        #matrix-canvas, #particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .theme-notify {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.9);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 15px var(--glow-strong);
+            z-index: 1000;
+            transform: translateY(-120px);
+            transition: transform 0.4s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+        }
+        .theme-notify.show { transform: translateY(0); }
+
+        .space-char {
+            position: fixed;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 8px currentColor;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatSpace 25s linear infinite;
+        }
+        @keyframes floatSpace {
+            0% { transform: translate(0, 100vh) rotate(0deg) scale(0.3); opacity: 0; }
+            5% { opacity: 0.7; }
+            95% { opacity: 0.7; }
+            100% { transform: translate(calc(100vw * var(--tx)), -100px) rotate(720deg) scale(2); opacity: 0; }
+        }
+
+        /* ===== استجابة محسنة لجميع المقاسات ===== */
+        @media (min-width: 1024px) {
+            .scene { padding: 30px 40px 40px; }
+            .profile-frame { width: 160px; height: 160px; }
+            .orbit-container { width: min(400px, 38vw); height: min(400px, 38vw); }
+            .icon-orbit { min-height: 420px; }
+            .orbit-icon { width: clamp(58px, 6vw, 72px); height: clamp(58px, 6vw, 72px); }
+            .orbit-icon i { font-size: clamp(28px, 3vw, 38px); }
+            .as-btn { font-size: 18px; padding: 10px 20px; }
+            .bio { padding: 24px 36px; font-size: 1.1rem; }
+            .services-grid { padding: 14px; gap: 8px; }
+            .s-btn { padding: 14px 16px; font-size: 0.95rem; }
+        }
+
+        @media (max-width: 1023px) and (min-width: 768px) {
+            .scene { padding: 20px 24px 30px; }
+            .profile-frame { width: 140px; height: 140px; }
+            .orbit-container { width: min(350px, 42vw); height: min(350px, 42vw); }
+            .icon-orbit { min-height: 380px; }
+        }
+
+        @media (max-width: 767px) {
+            .scene { padding: 16px 12px 24px; }
+            .profile-frame { width: 110px; height: 110px; }
+            .as-btn { font-size: 14px; padding: 6px 12px; }
+            .as-popup { min-width: 160px; top: 44px; }
+            .services-grid { gap: 5px; padding: 8px; }
+            .s-btn { padding: 8px 6px; font-size: 0.7rem; gap: 6px; }
+            .s-btn i { font-size: 0.85rem; }
+            .orbit-container { width: min(280px, 72vw); height: min(280px, 72vw); }
+            .icon-orbit { min-height: 300px; }
+            .orbit-icon { width: clamp(44px, 11vw, 52px); height: clamp(44px, 11vw, 52px); }
+            .orbit-icon i { font-size: clamp(20px, 5vw, 26px); }
+            .color-grid { grid-template-columns: 1fr 1fr; }
+            .bio { padding: 14px 16px; font-size: clamp(0.85rem, 2vw, 0.9rem); line-height: 1.8; }
+            .comments-box { padding: 12px; }
+            .submit-btn { padding: 6px 18px; min-width: 90px; font-size: 0.75rem; }
+        }
+
+        @media (max-width: 480px) {
+            .profile-frame { width: 95px; height: 95px; }
+            h1 { font-size: 1.1rem; }
+            h1::before, h1::after { width: 15px; }
+            h1::before { right: -20px; }
+            h1::after { left: -20px; }
+            .as-btn { font-size: 12px; padding: 5px 10px; }
+            .as-popup { min-width: 140px; padding: 8px; top: 38px; }
+            .popup-item { font-size: 0.7rem; padding: 5px 8px; }
+            .services-grid { grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; }
+            .s-btn { padding: 6px 4px; font-size: 0.65rem; gap: 4px; }
+            .s-btn i { font-size: 0.75rem; }
+            .orbit-container { width: min(220px, 68vw); height: min(220px, 68vw); }
+            .icon-orbit { min-height: 240px; }
+            .orbit-icon { width: clamp(38px, 10vw, 44px); height: clamp(38px, 10vw, 44px); }
+            .orbit-icon i { font-size: clamp(16px, 4.5vw, 20px); }
+            .bio { padding: 12px 14px; font-size: 0.8rem; line-height: 1.7; }
+            #counter { max-width: 140px; font-size: 0.7rem; padding: 6px 12px; }
+            .comments-box { padding: 10px; }
+            .comment-item { padding: 8px 10px; }
+        }
+    </style>
 </head>
 <body>
-  <div id="themeNotification" class="theme-notification">
-    <i class="fas fa-info-circle"></i>
-    <span id="themeMessage">🔴 جميع الثيمات معطلة</span>
-  </div>
 
-  <div id="pageFrame" class="page-frame">
-    <div class="page-header">
-      <div class="page-title" id="frameTitle"></div>
-      <button class="close-frame" onclick="closePageFrame()">
-        <i class="fas fa-times"></i> إغلاق
-      </button>
-    </div>
-    <div class="page-content">
-      <iframe id="frameContent" src=""></iframe>
-    </div>
-  </div>
+    <!-- الإشعارات -->
+    <div id="notify" class="theme-notify"><i class="fas fa-info-circle"></i><span id="notifyMsg">🔴 جاهز</span></div>
 
-  <div class="scene">
-    <header class="floating">
-      <div class="profile-container">
-        <img id="profile-img" src="img.jpg" alt="صورة أيمن">
-        <div class="theme-switcher" id="themeSwitcher">
-          <span>AS</span>
+    <!-- إطار الصفحات -->
+    <div id="pageFrame" class="page-frame">
+        <div class="frame-header">
+            <span class="frame-title" id="frameTitle"></span>
+            <button class="frame-close" onclick="closeFrame()"><i class="fas fa-times"></i> إغلاق</button>
         </div>
-      </div>
-      <h1>أيمن أبوزيد (الامبراطور)</h1>
-    </header>
-    
-    <div class="description card-3d">
-      <p>الاسم: أيمن أبوذيد من الاسكندريه – مصر.<br>
-      الاهتمامات: التطور التكنولوجي، الاختراق الأخلاقي.<br>  
-      الأمن السيبراني، أمن المعلومات، تطوير برمجيات بلغة PY & html & JS</p>
+        <div class="frame-body"><iframe id="frameContent" src=""></iframe></div>
     </div>
 
-    <div class="contact-buttons">
-      <button class="contact-btn projects-btn" onclick="openPageFrame('مشاريعي', 'https://alambrator100k.github.io/My-projects/')">
-        <i class="fas fa-project-diagram"></i>
-        <span>مشاريعي</span>
-      </button>
-      <button class="contact-btn services-btn" onclick="openPageFrame('طلب خدمة إلكترونية', 'https://alambrator100k.github.io/Services/')">
-        <i class="fas fa-laptop-code"></i>
-        <span>طلب خدمه إلكترونية</span>
-      </button>
-      <button class="contact-btn whatsapp-btn" onclick="window.open('https://wa.me/qr/ZXYW3OTCX35TO1', '_blank')">
-        <i class="fab fa-whatsapp"></i>
-        <span>تواصل واتساب</span>
-      </button>
-      <button class="contact-btn telegram-btn" onclick="window.open('https://t.me/A_S_10k', '_blank')">
-        <i class="fab fa-telegram"></i>
-        <span>تواصل تلجرام</span>
-      </button>
-    </div>
-    
-    <!-- دائرة الأيقونات - تم إصلاح مشكلة التداخل -->
-    <div class="social-circle">
-      <div class="circle-container" id="circleContainer">
-        <div class="orbit-ring"></div>
-        <div class="center-core">
-          <i class="fas fa-user-astronaut"></i>
+    <!-- زر AS -->
+    <div class="as-wrapper">
+        <div class="as-btn pulse-glow" id="asBtn">AS</div>
+        <div class="as-popup" id="asPopup">
+            <h4><i class="fas fa-palette"></i> خيارات التخصيص</h4>
+
+            <button class="popup-item" onclick="toggleColors()"><i class="fas fa-fill-drip"></i> تغيير اللون</button>
+            <div class="color-grid" id="colorGrid" style="display:none;">
+                <button class="color-btn c-red" onclick="setColor('red')">أحمر</button>
+                <button class="color-btn c-blue" onclick="setColor('blue')">أزرق</button>
+                <button class="color-btn c-white" onclick="setColor('white')">أبيض</button>
+                <button class="color-btn c-black" onclick="setColor('black')">أسود</button>
+            </div>
+
+            <hr class="popup-divider">
+
+            <button class="popup-item" onclick="toggleThemes()"><i class="fas fa-layer-group"></i> تغيير الثيم</button>
+            <div id="themeList" style="display:none;">
+                <button class="popup-item" onclick="setTheme('none')"><i class="fas fa-times-circle"></i> إيقاف الكل</button>
+                <button class="popup-item" onclick="setTheme('matrix')"><i class="fas fa-code"></i> تساقط المصفوفة</button>
+                <button class="popup-item" onclick="setTheme('space')"><i class="fas fa-rocket"></i> تأثير الفضاء</button>
+                <button class="popup-item" onclick="setTheme('particle')"><i class="fas fa-network-wired"></i> شبكة الجسيمات</button>
+            </div>
+
+            <hr class="popup-divider">
+
+            <button class="lights-toggle" id="lightsToggle" onclick="toggleLights()">
+                <i class="fas fa-lightbulb"></i> <span id="lightsLabel">إطفاء الأنوار</span>
+            </button>
         </div>
-        
-        <!-- يتم وضع الأيقونات بواسطة JavaScript لضمان التوزيع الصحيح -->
-      </div>
     </div>
-    
-    <div id="counter" class="card-3d">
-      <i class="fas fa-eye"></i> عدد الزيارات: <span id="visit-count">0</span>
+
+    <!-- المحتوى -->
+    <div class="scene">
+        <header>
+            <div class="profile-wrap">
+                <div class="profile-frame" id="profileFrame">
+                    <img id="profile-img" src="img.jpg" alt="أيمن أبوزيد">
+                </div>
+                <h1>أيمن أبوزيد (الامبراطور)</h1>
+            </div>
+        </header>
+
+        <div class="bio" id="bioBox">
+            <p>الاسم: أيمن أبوذيد من الاسكندريه – مصر.<br>
+            الاهتمامات: التطور التكنولوجي، الاختراق الأخلاقي.<br>
+            الأمن السيبراني، أمن المعلومات، تطوير برمجيات بلغة PY & HTML & JS</p>
+        </div>
+
+        <!-- أزرار الخدمات المتصلة -->
+        <div class="services-container">
+            <div class="services-grid" id="servicesGrid">
+                <button class="s-btn projects" onclick="openFrame('مشاريعي', 'https://alambrator100k.github.io/My-projects/')">
+                    <i class="fas fa-project-diagram"></i> مشاريعي
+                </button>
+                <button class="s-btn services" onclick="openFrame('طلب خدمة إلكترونية', 'https://alambrator100k.github.io/Services/')">
+                    <i class="fas fa-laptop-code"></i> طلب خدمة
+                </button>
+                <button class="s-btn whatsapp" onclick="window.open('https://wa.me/qr/ZXYW3OTCX35TO1', '_blank')">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </button>
+                <button class="s-btn telegram" onclick="window.open('https://t.me/A_S_10k', '_blank')">
+                    <i class="fab fa-telegram"></i> تلجرام
+                </button>
+            </div>
+        </div>
+
+        <!-- دائرة الأيقونات -->
+        <div class="icon-orbit">
+            <div class="orbit-container" id="orbitContainer">
+                <div class="orbit-ring" id="orbitRing"></div>
+                <div class="orbit-center" id="orbitCenter"><i class="fas fa-user-astronaut"></i></div>
+            </div>
+        </div>
+
+        <div id="counter"><i class="fas fa-eye"></i> الزيارات: <span id="visitCount">0</span></div>
+
+        <div class="comments-wrap">
+            <h3><i class="fas fa-comment-alt"></i> أضف تعليق:</h3>
+            <form id="commentForm">
+                <textarea name="comment" required placeholder="اكتب تعليقك هنا..."></textarea>
+                <button class="submit-btn" type="submit"><i class="fas fa-paper-plane"></i> إرسال</button>
+            </form>
+        </div>
+
+        <div class="comments-box">
+            <h3 style="text-align:center;color:var(--primary);margin-bottom:10px;text-shadow:0 0 12px var(--glow-strong);font-size:clamp(0.9rem,2vw,1.05rem);">
+                <i class="fas fa-comments"></i> التعليقات:
+            </h3>
+            <div id="commentsDisplay">لا توجد تعليقات</div>
+        </div>
     </div>
-    
-    <div id="comments">
-      <h3><i class="fas fa-comment-alt"></i> أضف تعليق:</h3>
-      <form id="comment-form">
-        <textarea name="comment" required placeholder="اكتب تعليقك هنا..."></textarea>
-        <button type="submit">
-          <i class="fas fa-paper-plane"></i> إرسال
-        </button>
-      </form>
-    </div>
-    
-    <div class="comments-section card-3d">
-      <h3><i class="fas fa-comments"></i> التعليقات:</h3>
-      <div id="comments-display">لا توجد تعليقات حتى الآن</div>
-    </div>
-  </div>
 
-  <canvas id="matrix-canvas"></canvas>
-  <canvas id="particle-canvas"></canvas>
+    <canvas id="matrix-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
 
-  <script>
-    // إعداد الأيقونات في الدائرة باستخدام JavaScript لضمان التوزيع الصحيح
-    function setupCircleIcons() {
-      const container = document.getElementById('circleContainer');
-      if (!container) return;
-      
-      // حذف أي أيقونات موجودة مسبقاً (باستثناء orbit-ring و center-core)
-      const existingIcons = container.querySelectorAll('.circle-icon');
-      existingIcons.forEach(icon => icon.remove());
-      
-      const iconsData = [
-        { icon: 'fab fa-youtube', color: '#ff0000', url: 'https://youtube.com/@alambrator_as?si=AxHk4jU5pw-KGo-R', name: 'يوتيوب' },
-        { icon: 'fab fa-whatsapp', color: '#25d366', url: 'https://whatsapp.com/channel/0029Vasyo14F6sn0brA3PY0T', name: 'واتساب' },
-        { icon: 'fab fa-github', color: '#ffffff', url: 'https://github.com/Alambrator100k', name: 'جيت هاب' },
-        { icon: 'fab fa-telegram-plane', color: '#0088cc', url: 'https://t.me/as_bot_as', name: 'تلجرام' },
-        { icon: 'fab fa-blogger-b', color: '#ff9800', url: 'https://alambratoras.blogspot.com/?m=1', name: 'بلوجر' }
-      ];
-      
-      const count = iconsData.length;
-      const radius = container.offsetWidth / 2.2; // مسافة الأيقونات من المركز
-      const iconSize = Math.min(container.offsetWidth * 0.15, 70);
-      
-      iconsData.forEach((data, index) => {
-        const angle = (index * 360 / count) * (Math.PI / 180);
-        const x = Math.cos(angle) * radius;
-        const y = Math.sin(angle) * radius;
-        
-        const iconDiv = document.createElement('div');
-        iconDiv.className = 'circle-icon';
-        iconDiv.style.setProperty('--icon-color', data.color);
-        iconDiv.style.setProperty('--order', index);
-        iconDiv.style.left = `calc(43% + ${x}px)`;
-        iconDiv.style.top = `calc(40% + ${y}px)`;
-        iconDiv.style.transform = 'translate(-50%, -50%)';
-        iconDiv.style.width = `${iconSize}px`;
-        iconDiv.style.height = `${iconSize}px`;
-        iconDiv.style.margin = '0';
-        
-        const link = document.createElement('a');
-        link.href = data.url;
-        link.target = '_blank';
-        
-        const iconElement = document.createElement('i');
-        iconElement.className = data.icon;
-        
-        link.appendChild(iconElement);
-        iconDiv.appendChild(link);
-        container.appendChild(iconDiv);
-      });
-    }
-    
-    // مراقبة تغيير حجم النافذة لإعادة توزيع الأيقونات
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        setupCircleIcons();
-      }, 200);
-    });
-    
-    let currentTheme = 'none';
-    let pressStartTime = 0;
-    let pressTimer = null;
-    let spaceInterval = null;
-    let particleNetwork = null;
+    <script>
+        // ===== الإعدادات =====
+        let currentTheme = 'none';
+        let currentColor = 'default';
+        let lightsOn = true;
+        let spaceInterval = null;
+        let particleNetwork = [];
+        let isMatrixRunning = false;
+        let isParticleRunning = false;
 
-    function openPageFrame(title, url) {
-      document.getElementById('frameTitle').textContent = title;
-      document.getElementById('frameContent').src = url;
-      document.getElementById('pageFrame').style.display = 'block';
-    }
-
-    function closePageFrame() {
-      document.getElementById('pageFrame').style.display = 'none';
-      document.getElementById('frameContent').src = '';
-    }
-
-    function showThemeNotification(message) {
-      const notification = document.getElementById('themeNotification');
-      const messageElement = document.getElementById('themeMessage');
-      messageElement.textContent = message;
-      notification.classList.add('show');
-      setTimeout(() => notification.classList.remove('show'), 3000);
-    }
-
-    const matrixCanvas = document.getElementById('matrix-canvas');
-    const matrixCtx = matrixCanvas.getContext('2d');
-    
-    function resizeMatrixCanvas() {
-      matrixCanvas.width = window.innerWidth;
-      matrixCanvas.height = window.innerHeight;
-    }
-    
-    window.addEventListener('resize', resizeMatrixCanvas);
-    resizeMatrixCanvas();
-    
-    const matrixChars = "◆◈◇⑅✯☯☽♘♛♖♟♞֍֎※⇝❃❆❅✰✵✧⚝☄☼☃☠☣☢𖤐𖣔☯@#$%&*";
-    const matrixFontSize = 14;
-    let matrixColumns = Math.floor(matrixCanvas.width / matrixFontSize);
-    const matrixDrops = Array(matrixColumns).fill(1);
-    
-    function drawMatrix() {
-      if (currentTheme !== 'matrix') {
-        matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-        return;
-      }
-      matrixCtx.fillStyle = 'rgba(5, 5, 10, 0.05)';
-      matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-      matrixColumns = Math.floor(matrixCanvas.width / matrixFontSize);
-      for (let i = 0; i < matrixColumns; i++) {
-        const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-        const depth = Math.random() * 0.8 + 0.2;
-        const colorValue = Math.floor(50 + depth * 205);
-        matrixCtx.fillStyle = `rgba(0, ${colorValue}, 0, ${depth})`;
-        const currentFontSize = matrixFontSize * (0.5 + depth * 0.5);
-        matrixCtx.font = `${currentFontSize}px monospace`;
-        const x = i * matrixFontSize;
-        if (matrixDrops[i] * matrixFontSize > matrixCanvas.height || Math.random() > 0.95) matrixDrops[i] = 0;
-        matrixCtx.fillText(text, x, matrixDrops[i] * matrixFontSize);
-        matrixDrops[i]++;
-      }
-      requestAnimationFrame(drawMatrix);
-    }
-
-    function createSpaceChar() {
-      if (currentTheme !== 'space') return;
-      const char = document.createElement('div');
-      char.className = 'space-char';
-      char.textContent = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-      const colors = ['#00ff00', '#8822ff', '#ff9933', '#33cc33', '#0088cc'];
-      char.style.color = colors[Math.floor(Math.random() * colors.length)];
-      char.style.left = `${Math.random() * 100}vw`;
-      char.style.top = `10vh`;
-      char.style.setProperty('--tx', Math.random() * 2 - 1);
-      const size = Math.random() * 0.5 + 1;
-      char.style.fontSize = `${size}rem`;
-      const duration = Math.random() * 10 + 15;
-      char.style.animationDuration = `${duration}s`;
-      document.body.appendChild(char);
-      setTimeout(() => { if (char.parentNode) char.remove(); }, duration * 1000);
-    }
-
-    const particleCanvas = document.getElementById('particle-canvas');
-    const particleCtx = particleCanvas.getContext('2d');
-
-    function resizeParticleCanvas() {
-      particleCanvas.width = window.innerWidth;
-      particleCanvas.height = window.innerHeight;
-    }
-
-    window.addEventListener('resize', resizeParticleCanvas);
-    resizeParticleCanvas();
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * particleCanvas.width;
-        this.y = Math.random() * particleCanvas.height;
-        this.size = Math.random() * 3 + 1;
-        this.speedX = Math.random() * 2 - 1;
-        this.speedY = Math.random() * 2 - 1;
-        this.color = `hsl(${Math.random() * 60 + 120}, 100%, 50%)`;
-      }
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if (this.x > particleCanvas.width) this.speedX = -Math.abs(this.speedX);
-        if (this.x < 0) this.speedX = Math.abs(this.speedX);
-        if (this.y > particleCanvas.height) this.speedY = -Math.abs(this.speedY);
-        if (this.y < 0) this.speedY = Math.abs(this.speedY);
-      }
-      draw() {
-        particleCtx.fillStyle = this.color;
-        particleCtx.beginPath();
-        particleCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        particleCtx.fill();
-      }
-    }
-
-    function initParticleNetwork() {
-      particleNetwork = [];
-      const particleCount = Math.floor((particleCanvas.width * particleCanvas.height) / 10000);
-      for (let i = 0; i < particleCount; i++) particleNetwork.push(new Particle());
-    }
-
-    function drawParticleNetwork() {
-      if (currentTheme !== 'particle') {
-        particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-        return;
-      }
-      particleCtx.fillStyle = 'rgba(5, 5, 10, 0.05)';
-      particleCtx.fillRect(0, 0, particleCanvas.width, particleCanvas.height);
-      particleNetwork.forEach(particle => { particle.update(); particle.draw(); });
-      particleCtx.strokeStyle = 'rgba(0, 255, 0, 0.1)';
-      particleCtx.lineWidth = 0.5;
-      for (let i = 0; i < particleNetwork.length; i++) {
-        for (let j = i + 1; j < particleNetwork.length; j++) {
-          const dx = particleNetwork[i].x - particleNetwork[j].x;
-          const dy = particleNetwork[i].y - particleNetwork[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          if (distance < 100) {
-            particleCtx.beginPath();
-            particleCtx.moveTo(particleNetwork[i].x, particleNetwork[i].y);
-            particleCtx.lineTo(particleNetwork[j].x, particleNetwork[j].y);
-            particleCtx.stroke();
-          }
+        // ===== تحميل الإعدادات =====
+        function loadSettings() {
+            try {
+                const saved = localStorage.getItem('as_settings');
+                if (saved) {
+                    const s = JSON.parse(saved);
+                    currentTheme = s.theme || 'none';
+                    currentColor = s.color || 'default';
+                    lightsOn = s.lights !== undefined ? s.lights : true;
+                    if (currentColor !== 'default') {
+                        document.documentElement.setAttribute('data-theme', currentColor);
+                    }
+                    if (currentTheme !== 'none') setTheme(currentTheme, true);
+                    if (!lightsOn) applyLightsOff();
+                }
+            } catch(e) { console.warn('Error loading settings:', e); }
         }
-      }
-      requestAnimationFrame(drawParticleNetwork);
-    }
-
-    function setTheme(theme) {
-      switch(currentTheme) {
-        case 'space':
-          if (spaceInterval) clearInterval(spaceInterval);
-          document.querySelectorAll('.space-char').forEach(el => el.remove());
-          break;
-      }
-      currentTheme = theme;
-      switch(theme) {
-        case 'none':
-          showThemeNotification('🔴 جميع الثيمات معطلة');
-          matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-          particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-          break;
-        case 'matrix':
-          showThemeNotification('🟢 تساقط المصفوفة مفعل');
-          drawMatrix();
-          break;
-        case 'space':
-          showThemeNotification('🔵 تأثير الفضاء مفعل');
-          spaceInterval = setInterval(createSpaceChar, 300);
-          for (let i = 0; i < 15; i++) setTimeout(() => createSpaceChar(), i * 100);
-          break;
-        case 'particle':
-          showThemeNotification('🟣 شبكة الجسيمات مفعلة');
-          initParticleNetwork();
-          drawParticleNetwork();
-          break;
-      }
-    }
-
-    const themeSwitcher = document.getElementById('themeSwitcher');
-    themeSwitcher.addEventListener('mousedown', startPress);
-    themeSwitcher.addEventListener('touchstart', startPress);
-    themeSwitcher.addEventListener('mouseup', endPress);
-    themeSwitcher.addEventListener('touchend', endPress);
-    themeSwitcher.addEventListener('mouseleave', cancelPress);
-    
-    function startPress(e) {
-      e.preventDefault();
-      pressStartTime = Date.now();
-      themeSwitcher.classList.add('pressing');
-      pressTimer = setTimeout(() => {
-        if (Date.now() - pressStartTime >= 3000) {
-          themeSwitcher.classList.remove('pressing');
-          const themes = ['none', 'matrix', 'space', 'particle'];
-          const currentIndex = themes.indexOf(currentTheme);
-          const nextIndex = (currentIndex + 1) % themes.length;
-          setTheme(themes[nextIndex]);
+        function saveSettings() {
+            try { localStorage.setItem('as_settings', JSON.stringify({ theme: currentTheme, color: currentColor, lights: lightsOn })); } catch(e) {}
         }
-      }, 3000);
-    }
-    
-    function endPress() {
-      clearTimeout(pressTimer);
-      themeSwitcher.classList.remove('pressing');
-      if (Date.now() - pressStartTime < 3000) {
-        if (currentTheme === 'none') setTheme('matrix');
-        else setTheme('none');
-      }
-    }
-    
-    function cancelPress() {
-      clearTimeout(pressTimer);
-      themeSwitcher.classList.remove('pressing');
-    }
 
-    function updateVisitCount() {
-      let visits = localStorage.getItem('visits');
-      if (!visits) visits = 0;
-      visits = parseInt(visits) + 1;
-      localStorage.setItem('visits', visits);
-      document.getElementById('visit-count').textContent = visits;
-    }
-    
-    updateVisitCount();
+        // ===== زر AS =====
+        const asBtn = document.getElementById('asBtn');
+        const asPopup = document.getElementById('asPopup');
 
-    const BOT_TOKEN = '7144838322:AAEYLHsGFavk7BAlHqfcsV5XuXvOEadS6KA';
-    const CHAT_ID = '6113061454';
-    let lastCommentId = 0;
+        asBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            asPopup.classList.toggle('active');
+            document.getElementById('colorGrid').style.display = 'none';
+            document.getElementById('themeList').style.display = 'none';
+        });
+        document.addEventListener('click', () => asPopup.classList.remove('active'));
+        asPopup.addEventListener('click', (e) => e.stopPropagation());
 
-    function loadComments() {
-      const comments = localStorage.getItem('comments');
-      const commentsDisplay = document.getElementById('comments-display');
-      if (!comments || comments === '[]') {
-        commentsDisplay.innerHTML = '<div class="comment-item"><div class="comment-text">لا توجد تعليقات حتى الآن</div></div>';
-        return;
-      }
-      try {
-        const commentsArray = JSON.parse(comments);
-        if (commentsArray.length === 0) {
-          commentsDisplay.innerHTML = '<div class="comment-item"><div class="comment-text">لا توجد تعليقات حتى الآن</div></div>';
-          return;
+        function toggleColors() {
+            const g = document.getElementById('colorGrid');
+            g.style.display = g.style.display === 'none' ? 'grid' : 'none';
+            document.getElementById('themeList').style.display = 'none';
         }
-        lastCommentId = commentsArray.reduce((max, comment) => Math.max(max, comment.id || 0), 0);
-        commentsDisplay.innerHTML = '';
-        commentsArray.forEach(comment => {
-          const commentDiv = document.createElement('div');
-          commentDiv.className = 'comment-item';
-          const dateDiv = document.createElement('div');
-          dateDiv.className = 'comment-date';
-          dateDiv.innerHTML = `<i class="far fa-clock"></i> ${comment.date}`;
-          const textDiv = document.createElement('div');
-          textDiv.className = 'comment-text';
-          textDiv.textContent = comment.text;
-          commentDiv.appendChild(dateDiv);
-          commentDiv.appendChild(textDiv);
-          if (comment.replies && comment.replies.length > 0) {
-            comment.replies.forEach(reply => {
-              const replyDiv = document.createElement('div');
-              replyDiv.className = 'admin-reply';
-              const replyDateDiv = document.createElement('div');
-              replyDateDiv.className = 'reply-date';
-              replyDateDiv.innerHTML = `<i class="far fa-clock"></i> ${reply.date}`;
-              const replyTextDiv = document.createElement('div');
-              replyTextDiv.className = 'reply-text';
-              replyTextDiv.textContent = reply.text;
-              replyDiv.appendChild(replyDateDiv);
-              replyDiv.appendChild(replyTextDiv);
-              commentDiv.appendChild(replyDiv);
+        function toggleThemes() {
+            const t = document.getElementById('themeList');
+            t.style.display = t.style.display === 'none' ? 'block' : 'none';
+            document.getElementById('colorGrid').style.display = 'none';
+        }
+
+        // ===== الألوان =====
+        function setColor(color) {
+            currentColor = color;
+            document.documentElement.setAttribute('data-theme', color);
+            saveSettings();
+            notify(`🎨 تم تغيير اللون إلى: ${color}`);
+            asPopup.classList.remove('active');
+            if (currentTheme !== 'none') {
+                const tempTheme = currentTheme;
+                setTheme('none', true);
+                setTimeout(() => setTheme(tempTheme, true), 50);
+            }
+            if (!lightsOn) applyLightsOff();
+            updateASButton();
+            updateProfileFrame();
+        }
+
+        function updateASButton() {
+            if (lightsOn) {
+                asBtn.classList.add('pulse-glow');
+                asBtn.classList.remove('glow-off');
+            } else {
+                asBtn.classList.remove('pulse-glow');
+                asBtn.classList.add('glow-off');
+            }
+        }
+
+        function updateProfileFrame() {
+            const frame = document.getElementById('profileFrame');
+            if (lightsOn) {
+                frame.classList.remove('glow-off');
+            } else {
+                frame.classList.add('glow-off');
+            }
+        }
+
+        // ===== الثيمات البصرية =====
+        function setTheme(theme, silent = false) {
+            switch(currentTheme) {
+                case 'space': if (spaceInterval) clearInterval(spaceInterval); document.querySelectorAll('.space-char').forEach(el => el.remove()); break;
+                case 'matrix': matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height); isMatrixRunning = false; break;
+                case 'particle': particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height); isParticleRunning = false; break;
+            }
+            currentTheme = theme;
+            saveSettings();
+
+            if (!silent) {
+                const names = { 'none': '🔴 جميع الثيمات معطلة', 'matrix': '🟢 تساقط المصفوفة مفعل', 'space': '🔵 تأثير الفضاء مفعل', 'particle': '🟣 شبكة الجسيمات مفعلة' };
+                notify(names[theme] || theme);
+            }
+
+            switch(theme) {
+                case 'none': break;
+                case 'matrix': isMatrixRunning = true; drawMatrix(); break;
+                case 'space': spaceInterval = setInterval(createSpaceChar, 350); for(let i=0;i<10;i++) setTimeout(createSpaceChar, i*120); break;
+                case 'particle': isParticleRunning = true; initParticles(); drawParticles(); break;
+            }
+            asPopup.classList.remove('active');
+            if (!lightsOn) applyLightsOff();
+        }
+
+        // ===== إطفاء الأنوار =====
+        function toggleLights() {
+            lightsOn = !lightsOn;
+            saveSettings();
+            document.getElementById('lightsLabel').textContent = lightsOn ? 'إطفاء الأنوار' : 'تشغيل الأنوار';
+            if (lightsOn) {
+                applyLightsOn();
+                notify('💡 تم تشغيل الأنوار');
+            } else {
+                applyLightsOff();
+                notify('🌙 تم إطفاء الأنوار');
+            }
+            asPopup.classList.remove('active');
+        }
+
+        function applyLightsOff() {
+            asBtn.classList.add('glow-off');
+            asBtn.classList.remove('pulse-glow');
+            document.getElementById('profileFrame').classList.add('glow-off');
+            document.getElementById('bioBox').classList.add('glow-off');
+            document.getElementById('servicesGrid').classList.add('glow-off');
+            document.getElementById('orbitRing').classList.add('glow-off');
+            document.getElementById('orbitCenter').classList.add('glow-off');
+            document.querySelectorAll('.orbit-icon').forEach(el => {
+                el.classList.add('glow-off');
+                el.classList.remove('glow-sequence');
             });
-          }
-          commentsDisplay.appendChild(commentDiv);
+            document.querySelectorAll('.orbit-icon a').forEach(el => el.classList.add('glow-off'));
+        }
+
+        function applyLightsOn() {
+            asBtn.classList.remove('glow-off');
+            asBtn.classList.add('pulse-glow');
+            document.getElementById('profileFrame').classList.remove('glow-off');
+            document.getElementById('bioBox').classList.remove('glow-off');
+            document.getElementById('servicesGrid').classList.remove('glow-off');
+            document.getElementById('orbitRing').classList.remove('glow-off');
+            document.getElementById('orbitCenter').classList.remove('glow-off');
+            document.querySelectorAll('.orbit-icon').forEach(el => {
+                el.classList.remove('glow-off');
+                el.classList.add('glow-sequence');
+            });
+            document.querySelectorAll('.orbit-icon a').forEach(el => el.classList.remove('glow-off'));
+        }
+
+        function notify(msg) {
+            const el = document.getElementById('notify');
+            document.getElementById('notifyMsg').textContent = msg;
+            el.classList.add('show');
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        // ===== مصفوفة الشفرة =====
+        const matrixCanvas = document.getElementById('matrix-canvas');
+        const matrixCtx = matrixCanvas.getContext('2d');
+
+        function resizeMatrix() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeMatrix);
+        resizeMatrix();
+
+        const chars = "◆◈◇⑅✯☯☽♘♛♖♟♞֍֎※⇝❃❆❅✰✵✧⚝☄☼☃☠☣☢𖤐𖣔☯@#$%&*";
+        const fontSz = 13;
+        let cols = Math.floor(matrixCanvas.width / fontSz);
+        const drops = Array(cols).fill(1);
+
+        function drawMatrix() {
+            if (!isMatrixRunning) { matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height); return; }
+            matrixCtx.fillStyle = 'rgba(5,5,15,0.025)';
+            matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            cols = Math.floor(matrixCanvas.width / fontSz);
+            for(let i=0; i<cols; i++) {
+                const ch = chars[Math.floor(Math.random() * chars.length)];
+                const depth = Math.random() * 0.8 + 0.2;
+                const val = Math.floor(50 + depth * 205);
+                matrixCtx.fillStyle = `rgba(0, ${val}, 0, ${depth * 0.7})`;
+                const sz = fontSz * (0.5 + depth * 0.5);
+                matrixCtx.font = `${sz}px monospace`;
+                const x = i * fontSz;
+                if(drops[i] * fontSz > matrixCanvas.height || Math.random() > 0.96) drops[i] = 0;
+                matrixCtx.fillText(ch, x, drops[i] * fontSz);
+                drops[i]++;
+            }
+            if(isMatrixRunning) requestAnimationFrame(drawMatrix);
+        }
+
+        // ===== الفضاء =====
+        function createSpaceChar() {
+            if(currentTheme !== 'space') return;
+            const el = document.createElement('div');
+            el.className = 'space-char';
+            el.textContent = chars[Math.floor(Math.random() * chars.length)];
+            const colors = ['#00ff88', '#8822ff', '#ff9933', '#33cc33', '#0088cc', '#ff3366', '#00e5ff'];
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+            el.style.left = `${Math.random() * 100}vw`;
+            el.style.setProperty('--tx', Math.random() * 2 - 1);
+            el.style.fontSize = `${Math.random() * 0.4 + 0.6}rem`;
+            const dur = Math.random() * 14 + 18;
+            el.style.animationDuration = `${dur}s`;
+            document.body.appendChild(el);
+            setTimeout(() => { if(el.parentNode) el.remove(); }, dur * 1000);
+        }
+
+        // ===== شبكة الجسيمات =====
+        const particleCanvas = document.getElementById('particle-canvas');
+        const particleCtx = particleCanvas.getContext('2d');
+
+        function resizeParticles() {
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeParticles);
+        resizeParticles();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * particleCanvas.width;
+                this.y = Math.random() * particleCanvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.sx = Math.random() * 1.2 - 0.6;
+                this.sy = Math.random() * 1.2 - 0.6;
+                this.color = `hsl(${Math.random() * 60 + 120}, 70%, 50%)`;
+            }
+            update() {
+                this.x += this.sx; this.y += this.sy;
+                if(this.x > particleCanvas.width) this.sx = -Math.abs(this.sx);
+                if(this.x < 0) this.sx = Math.abs(this.sx);
+                if(this.y > particleCanvas.height) this.sy = -Math.abs(this.sy);
+                if(this.y < 0) this.sy = Math.abs(this.sy);
+            }
+            draw() {
+                particleCtx.fillStyle = this.color;
+                particleCtx.beginPath();
+                particleCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                particleCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            particleNetwork = [];
+            const count = Math.floor((particleCanvas.width * particleCanvas.height) / 18000);
+            for(let i=0; i<Math.max(count, 25); i++) particleNetwork.push(new Particle());
+        }
+
+        function drawParticles() {
+            if(!isParticleRunning) { particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height); return; }
+            particleCtx.fillStyle = 'rgba(5,5,15,0.025)';
+            particleCtx.fillRect(0, 0, particleCanvas.width, particleCanvas.height);
+            particleNetwork.forEach(p => { p.update(); p.draw(); });
+            particleCtx.strokeStyle = 'rgba(0, 255, 136, 0.03)';
+            particleCtx.lineWidth = 0.5;
+            for(let i=0; i<particleNetwork.length; i++) {
+                for(let j=i+1; j<particleNetwork.length; j++) {
+                    const dx = particleNetwork[i].x - particleNetwork[j].x;
+                    const dy = particleNetwork[i].y - particleNetwork[j].y;
+                    if(Math.sqrt(dx*dx + dy*dy) < 100) {
+                        particleCtx.beginPath();
+                        particleCtx.moveTo(particleNetwork[i].x, particleNetwork[i].y);
+                        particleCtx.lineTo(particleNetwork[j].x, particleNetwork[j].y);
+                        particleCtx.stroke();
+                    }
+                }
+            }
+            if(isParticleRunning) requestAnimationFrame(drawParticles);
+        }
+
+        // ===== دائرة الأيقونات =====
+        function setupIcons() {
+            const container = document.getElementById('orbitContainer');
+            if(!container) return;
+            document.querySelectorAll('.orbit-icon').forEach(el => el.remove());
+
+            const icons = [
+                { icon: 'fab fa-youtube', color: '#ff0000', url: 'https://youtube.com/@alambrator_as?si=AxHk4jU5pw-KGo-R' },
+                { icon: 'fab fa-whatsapp', color: '#25d366', url: 'https://whatsapp.com/channel/0029Vasyo14F6sn0brA3PY0T' },
+                { icon: 'fab fa-github', color: '#ffffff', url: 'https://github.com/Alambrator100k' },
+                { icon: 'fab fa-telegram-plane', color: '#0088cc', url: 'https://t.me/as_bot_as' },
+                { icon: 'fab fa-blogger-b', color: '#ff9800', url: 'https://alambratoras.blogspot.com/?m=1' }
+            ];
+
+            const radius = container.offsetWidth / 2.2;
+            const size = Math.min(container.offsetWidth * 0.15, 62);
+            const count = icons.length;
+
+            icons.forEach((data, i) => {
+                const angle = (i * 360 / count - 90) * Math.PI / 180;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+
+                const div = document.createElement('div');
+                div.className = 'orbit-icon';
+                div.style.setProperty('--icon-color', data.color);
+                div.style.left = `calc(50% + ${x}px)`;
+                div.style.top = `calc(50% + ${y}px)`;
+                div.style.width = `${size}px`;
+                div.style.height = `${size}px`;
+                div.style.animationDelay = `${i * 0.15}s`;
+                
+                if (lightsOn) {
+                    div.classList.add('glow-sequence');
+                }
+
+                const a = document.createElement('a');
+                a.href = data.url;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                
+                const glowLayer = document.createElement('div');
+                glowLayer.className = 'icon-glow';
+                a.appendChild(glowLayer);
+
+                const el = document.createElement('i');
+                el.className = data.icon;
+                a.appendChild(el);
+                div.appendChild(a);
+                container.appendChild(div);
+            });
+            
+            if (!lightsOn) {
+                document.querySelectorAll('.orbit-icon').forEach(el => {
+                    el.classList.add('glow-off');
+                    el.classList.remove('glow-sequence');
+                });
+                document.querySelectorAll('.orbit-icon a').forEach(el => el.classList.add('glow-off'));
+            }
+        }
+
+        // ===== عداد الزيارات =====
+        function updateVisits() {
+            let v = localStorage.getItem('visits');
+            v = v ? parseInt(v) + 1 : 1;
+            localStorage.setItem('visits', v);
+            document.getElementById('visitCount').textContent = v;
+        }
+
+        // ===== التعليقات =====
+        const BOT_TOKEN = '7144838322:AAEYLHsGFavk7BAlHqfcsV5XuXvOEadS6KA';
+        const CHAT_ID = '6113061454';
+        let lastId = 0;
+
+        function loadComments() {
+            const data = localStorage.getItem('comments');
+            const display = document.getElementById('commentsDisplay');
+            if(!data || data === '[]') { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; return; }
+            try {
+                const comments = JSON.parse(data);
+                if(comments.length === 0) { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; return; }
+                lastId = comments.reduce((max, c) => Math.max(max, c.id || 0), 0);
+                display.innerHTML = '';
+                comments.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'comment-item';
+                    div.innerHTML = `
+                        <div class="comment-date"><i class="far fa-clock"></i> ${c.date}</div>
+                        <div class="comment-text">${c.text}</div>
+                    `;
+                    if(c.replies && c.replies.length > 0) {
+                        c.replies.forEach(r => {
+                            const reply = document.createElement('div');
+                            reply.className = 'admin-reply';
+                            reply.innerHTML = `
+                                <div style="color:#888;font-size:0.6rem;margin-bottom:2px;"><i class="far fa-clock"></i> ${r.date}</div>
+                                <div>${r.text}</div>
+                            `;
+                            div.appendChild(reply);
+                        });
+                    }
+                    display.appendChild(div);
+                });
+            } catch(e) { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; }
+        }
+
+        async function sendToTelegram(text, id) {
+            const date = new Date().toLocaleString('ar-EG');
+            const msg = `💬 تعليق جديد (ID: ${id}):\n${text}\n\n📅 ${date}`;
+            try {
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
+                });
+            } catch(e) { console.error(e); }
+        }
+
+        document.getElementById('commentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const text = this.comment.value.trim();
+            if(!text) return;
+            const date = new Date().toLocaleString('ar-EG');
+            lastId++;
+            await sendToTelegram(text, lastId);
+            let comments = localStorage.getItem('comments');
+            comments = comments && comments !== '[]' ? JSON.parse(comments) : [];
+            comments.push({ id: lastId, text, date, replies: [] });
+            localStorage.setItem('comments', JSON.stringify(comments));
+            this.comment.value = '';
+            loadComments();
         });
-      } catch (e) {
-        commentsDisplay.innerHTML = '<div class="comment-item"><div class="comment-text">لا توجد تعليقات حتى الآن</div></div>';
-      }
-    }
 
-    async function sendToTelegram(commentText, commentId) {
-      const now = new Date();
-      const formattedDate = now.toLocaleString('ar-EG');
-      const message = `💬 تعليق جديد (ID: ${commentId}):\n${commentText}\n\n📅 التاريخ: ${formattedDate}`;
-      try {
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'HTML' })
+        // ===== الإطار =====
+        function openFrame(title, url) {
+            document.getElementById('frameTitle').textContent = title;
+            document.getElementById('frameContent').src = url;
+            document.getElementById('pageFrame').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeFrame() {
+            document.getElementById('pageFrame').style.display = 'none';
+            document.getElementById('frameContent').src = '';
+            document.body.style.overflow = '';
+        }
+
+        // ===== التهيئة =====
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSettings();
+            updateVisits();
+            loadComments();
+            setTimeout(setupIcons, 150);
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(setupIcons, 350);
+            });
+            if(currentTheme === 'matrix') { isMatrixRunning = true; drawMatrix(); }
+            if(currentTheme === 'particle') { isParticleRunning = true; initParticles(); drawParticles(); }
+            if(currentTheme === 'space') {
+                spaceInterval = setInterval(createSpaceChar, 350);
+                for(let i=0; i<10; i++) setTimeout(createSpaceChar, i*120);
+            }
+            if(!lightsOn) applyLightsOff();
+            updateASButton();
+            updateProfileFrame();
+            console.log('🚀 الامبراطور جاهز!');
         });
-      } catch (error) { console.error('Error:', error); }
-    }
 
-    document.getElementById('comment-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const commentText = this.comment.value.trim();
-      if (commentText) {
-        const now = new Date();
-        const formattedDate = now.toLocaleString('ar-EG');
-        lastCommentId++;
-        const commentId = lastCommentId;
-        await sendToTelegram(commentText, commentId);
-        let existingComments = localStorage.getItem('comments');
-        if (!existingComments || existingComments === '[]') existingComments = [];
-        else existingComments = JSON.parse(existingComments);
-        const newComment = { id: commentId, text: commentText, date: formattedDate, replies: [] };
-        existingComments.push(newComment);
-        localStorage.setItem('comments', JSON.stringify(existingComments));
-        this.comment.value = '';
-        loadComments();
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadComments();
-      drawMatrix();
-      drawParticleNetwork();
-      setTheme('none');
-      setupCircleIcons(); // إعداد الأيقونات في الدائرة
-    });
-  </script>
+        window.setTheme = setTheme;
+        window.setColor = setColor;
+        window.toggleColors = toggleColors;
+        window.toggleThemes = toggleThemes;
+        window.toggleLights = toggleLights;
+        window.openFrame = openFrame;
+        window.closeFrame = closeFrame;
+    </script>
 </body>
-  </html>
+</html>
