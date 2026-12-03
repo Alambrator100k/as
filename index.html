@@ -1323,8 +1323,7 @@
         }
 
         // ===== التعليقات =====
-        const BOT_TOKEN = '6683240061:AAEGfUi3Gt-WQoUkpxTwUDXZzSrkHjFFGlg';
-        const CHAT_ID = '6113061454';
+        const WEB3FORMS_KEY = 'b5758428-ad23-4c5c-9f07-d4da8838141c';
         let lastId = 0;
 
         function loadComments() {
@@ -1359,14 +1358,18 @@
             } catch(e) { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; }
         }
 
-        async function sendToTelegram(text, id) {
+        async function sendToWeb3Forms(text, id) {
             const date = new Date().toLocaleString('ar-EG');
-            const msg = `💬 تعليق جديد (ID: ${id}):\n${text}\n\n📅 ${date}`;
             try {
-                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: CHAT_ID, text: msg })
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: `💬 تعليق جديد (ID: ${id}) - موقع AS`,
+                        from_name: 'ALAMBRATOR - AS',
+                        message: `${text}\n\n📅 ${date}`
+                    })
                 });
             } catch(e) { console.error(e); }
         }
@@ -1377,7 +1380,7 @@
             if(!text) return;
             const date = new Date().toLocaleString('ar-EG');
             lastId++;
-            await sendToTelegram(text, lastId);
+            await sendToWeb3Forms(text, lastId);
             let comments = localStorage.getItem('comments');
             comments = comments && comments !== '[]' ? JSON.parse(comments) : [];
             comments.push({ id: lastId, text, date, replies: [] });
