@@ -1,1439 +1,260 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="night">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>الامبراطور - أيمن أبوزيد</title>
-    <link rel="icon" href="https://avatars.githubusercontent.com/u/153395613?v=4" type="image/jpeg">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        /* ===== الثيمات ===== */
-        :root {
-            --primary: #00ff88;
-            --secondary: #ff3366;
-            --accent: #8822ff;
-            --bg: #0a0a0f;
-            --card: rgba(15, 15, 30, 0.8);
-            --text: #ffffff;
-            --glow: rgba(0, 255, 136, 0.08);
-            --glow-strong: rgba(0, 255, 136, 0.18);
-            --radius: 16px;
-            --transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            --btn-bg: linear-gradient(135deg, var(--secondary), var(--accent));
-            --max-width: 820px;
-        }
-
-        [data-theme="red"] { 
-            --primary: #ff1744; 
-            --secondary: #ff9100;
-            --accent: #d500f9; 
-            --glow: rgba(255, 23, 68, 0.08); 
-            --glow-strong: rgba(255, 23, 68, 0.18);
-            --btn-bg: linear-gradient(135deg, #ff1744, #d500f9);
-        }
-        [data-theme="blue"] { 
-            --primary: #2979ff; 
-            --secondary: #00e5ff;
-            --accent: #651fff; 
-            --glow: rgba(41, 121, 255, 0.08); 
-            --glow-strong: rgba(41, 121, 255, 0.18);
-            --btn-bg: linear-gradient(135deg, #2979ff, #651fff);
-        }
-        [data-theme="white"] { 
-            --primary: #ffffff; 
-            --secondary: #90a4ae;
-            --accent: #b0bec5; 
-            --bg: #121212; 
-            --card: rgba(30, 30, 45, 0.85); 
-            --glow: rgba(255, 255, 255, 0.04); 
-            --glow-strong: rgba(255, 255, 255, 0.12);
-            --btn-bg: linear-gradient(135deg, #90a4ae, #b0bec5);
-            --text: #e0e0e0;
-        }
-        [data-theme="black"] { 
-            --primary: #00e676; 
-            --secondary: #ff4081;
-            --accent: #7c4dff; 
-            --bg: #000000; 
-            --card: rgba(10, 10, 15, 0.9); 
-            --glow: rgba(0, 230, 118, 0.08); 
-            --glow-strong: rgba(0, 230, 118, 0.18);
-            --btn-bg: linear-gradient(135deg, #00e676, #7c4dff);
-        }
-
-        /* ===== الأساسيات ===== */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-            transition: background 0.6s, color 0.6s;
-            opacity: 0;
-            animation: fadeIn 0.6s ease forwards;
-            background-image: radial-gradient(circle at 30% 20%, var(--primary) 0%, transparent 35%),
-                              radial-gradient(circle at 70% 80%, var(--accent) 0%, transparent 35%);
-            background-blend-mode: overlay;
-            background-attachment: fixed;
-            display: flex;
-            justify-content: center;
-        }
-        @keyframes fadeIn { to { opacity: 1; } }
-
-        .scene {
-            width: 100%;
-            max-width: var(--max-width);
-            padding: 20px 16px 30px;
-            position: relative;
-        }
-
-        /* ===== زر AS ===== */
-        .as-wrapper {
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            z-index: 999;
-        }
-        .as-btn {
-            padding: 8px 16px;
-            border-radius: 10px;
-            background: rgba(0,0,0,0.85);
-            border: 1.5px solid var(--primary);
-            color: var(--primary);
-            font-size: 16px;
-            font-weight: 900;
-            cursor: pointer;
-            transition: all 0.3s var(--transition);
-            box-shadow: 0 0 12px var(--glow-strong);
-            position: relative;
-            user-select: none;
-            letter-spacing: 0.5px;
-        }
-        .as-btn::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 12px;
-            background: linear-gradient(45deg, var(--primary), transparent, var(--accent), transparent);
-            background-size: 300% 300%;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.4s;
-            animation: borderFlow 4s linear infinite;
-        }
-        .as-btn:hover::before { opacity: 0.5; }
-        .as-btn.glow-off::before { opacity: 0 !important; animation: none !important; }
-        .as-btn.pulse-glow {
-            animation: asPulse 6s ease-in-out infinite;
-        }
-        @keyframes asPulse {
-            0%, 100% { box-shadow: 0 0 12px var(--glow-strong); }
-            50% { box-shadow: 0 0 25px var(--glow-strong), 0 0 45px var(--glow); }
-        }
-        .as-btn.glow-off.pulse-glow { animation: none !important; }
-        @keyframes borderFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .as-btn:hover { transform: scale(1.03); }
-
-        .as-popup {
-            position: absolute;
-            top: 50px;
-            left: 0;
-            background: rgba(10, 10, 25, 0.97);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--primary);
-            border-radius: 12px;
-            padding: 12px;
-            min-width: 180px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px) scale(0.95);
-            transition: all 0.3s var(--transition);
-            z-index: 1000;
-            pointer-events: none;
-        }
-        .as-popup.active {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-            pointer-events: all;
-        }
-        .as-popup h4 {
-            color: var(--primary);
-            font-size: 0.75rem;
-            text-align: center;
-            padding-bottom: 6px;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            margin-bottom: 6px;
-        }
-        .popup-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            padding: 6px 10px;
-            margin: 2px 0;
-            border: none;
-            border-radius: 8px;
-            background: rgba(255,255,255,0.03);
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        .popup-item:hover { background: rgba(255,255,255,0.08); transform: translateX(-3px); }
-        .popup-item i { font-size: 0.9rem; color: var(--primary); width: 16px; text-align: center; }
-        .color-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            margin-top: 4px;
-            padding: 0 4px;
-        }
-        .color-btn {
-            padding: 5px;
-            border: 2px solid transparent;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.65rem;
-            transition: all 0.3s;
-            color: #fff;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-        .color-btn:hover { transform: scale(1.04); border-color: var(--primary); }
-        .color-btn.c-red { background: #ff1744; }
-        .color-btn.c-blue { background: #2979ff; }
-        .color-btn.c-white { background: #eceff1; color: #1a1a1a; text-shadow: none; }
-        .color-btn.c-black { background: #212121; }
-        .popup-divider { border: none; border-top: 1px solid rgba(255,255,255,0.05); margin: 5px 0; }
-        .lights-toggle {
-            margin-top: 4px;
-            padding: 6px;
-            border-radius: 8px;
-            border: 1px solid var(--primary);
-            background: rgba(255,255,255,0.03);
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 0.75rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            width: 100%;
-        }
-        .lights-toggle:hover { background: rgba(255,255,255,0.08); }
-        .lights-toggle i { color: var(--primary); font-size: 0.8rem; }
-
-        /* ===== الهيدر ===== */
-        header {
-            text-align: center;
-            padding: 10px 0 5px;
-            position: relative;
-            z-index: 10;
-        }
-        .profile-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .profile-frame {
-            position: relative;
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            padding: 3px;
-            background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary), var(--primary));
-            background-size: 300% 300%;
-            animation: frameRotate 5s linear infinite, frameFloat 7s ease-in-out infinite;
-            box-shadow: 0 0 25px var(--glow-strong), 0 0 50px var(--glow);
-            transition: all 0.6s;
-        }
-        .profile-frame.glow-off {
-            box-shadow: none !important;
-            animation: none !important;
-            background: rgba(255,255,255,0.08) !important;
-        }
-        @keyframes frameRotate {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes frameFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-8px) rotate(1.5deg); }
-        }
-        .profile-frame:hover {
-            animation: frameRotate 3s linear infinite, frameFloat 4s ease-in-out infinite;
-            transform: scale(1.04);
-        }
-        
-        #profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid rgba(0,0,0,0.3);
-            transition: all 0.4s;
-            display: block;
-        }
-        #profile-img:hover { transform: scale(1.02); }
-
-        h1 {
-            font-size: clamp(1.3rem, 3.5vw, 2rem);
-            color: var(--text);
-            text-shadow: 0 0 15px var(--glow-strong);
-            position: relative;
-            display: inline-block;
-            padding: 0 16px;
-            animation: slideUp 0.6s ease 0.2s forwards;
-            opacity: 0;
-        }
-        h1::before, h1::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            width: 25px;
-            height: 1.5px;
-            background: linear-gradient(90deg, var(--primary), transparent);
-            transform: translateY(-50%);
-        }
-        h1::before { right: -30px; background: linear-gradient(90deg, var(--primary), transparent); }
-        h1::after { left: -30px; background: linear-gradient(90deg, transparent, var(--primary)); }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== الوصف ===== */
-        .bio {
-            text-align: center;
-            padding: 18px 24px;
-            margin: 10px auto 15px;
-            max-width: 100%;
-            background: var(--card);
-            border-radius: var(--radius);
-            border: 1px solid rgba(255,255,255,0.05);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-            backdrop-filter: blur(12px);
-            font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-            line-height: 1.9;
-            position: relative;
-            animation: slideUp 0.6s ease 0.3s forwards;
-            opacity: 0;
-            transition: all 0.4s;
-        }
-        .bio::after {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: var(--radius);
-            background: linear-gradient(135deg, var(--primary), transparent, var(--accent), transparent);
-            background-size: 300% 300%;
-            z-index: -1;
-            opacity: 0.15;
-            animation: borderFlowSlow 7s linear infinite;
-        }
-        @keyframes borderFlowSlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .bio.glow-off::after { opacity: 0 !important; animation: none !important; }
-
-        /* ===== أزرار الخدمات ===== */
-        .services-container {
-            max-width: 100%;
-            margin: 0 auto 18px;
-            padding: 0;
-            animation: slideUp 0.6s ease 0.4s forwards;
-            opacity: 0;
-            position: relative;
-        }
-        .services-container::before {
-            content: '';
-            position: absolute;
-            top: -6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 15px;
-            background: linear-gradient(to bottom, var(--primary), transparent);
-            opacity: 0.2;
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--card);
-            border-radius: var(--radius);
-            padding: 10px;
-            border: 1px solid rgba(255,255,255,0.04);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            backdrop-filter: blur(8px);
-            position: relative;
-        }
-        .services-grid::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: var(--radius);
-            background: linear-gradient(135deg, var(--primary), transparent, var(--accent), transparent);
-            background-size: 300% 300%;
-            z-index: -1;
-            opacity: 0.1;
-            animation: borderFlowSlow 7s linear infinite;
-        }
-        .services-grid.glow-off::before { opacity: 0 !important; animation: none !important; }
-
-        .s-btn {
-            padding: 10px 8px;
-            border-radius: 10px;
-            border: none;
-            color: #fff;
-            font-weight: 700;
-            font-size: clamp(0.75rem, 1.3vw, 0.85rem);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.3s var(--transition);
-            background: rgba(255,255,255,0.04);
-            position: relative;
-            overflow: hidden;
-        }
-        .s-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
-            transform: translateY(100%);
-            transition: 0.4s;
-        }
-        .s-btn:hover::before { transform: translateY(0); }
-        .s-btn:hover { transform: translateY(-2px) scale(1.02); }
-        .s-btn i {
-            font-size: 1rem;
-            transition: all 0.3s;
-            animation: iconFloat 4s ease-in-out infinite;
-        }
-        .s-btn:hover i { transform: scale(1.1) rotate(3deg); }
-
-        .s-btn.projects { background: linear-gradient(135deg, rgba(255,152,0,0.15), rgba(245,124,0,0.08)); border: 1px solid rgba(255,152,0,0.2); }
-        .s-btn.projects i { color: #ff9800; }
-        .s-btn.services { background: linear-gradient(135deg, rgba(76,175,80,0.15), rgba(46,125,50,0.08)); border: 1px solid rgba(76,175,80,0.2); }
-        .s-btn.services i { color: #4caf50; }
-        .s-btn.whatsapp { background: linear-gradient(135deg, rgba(37,211,102,0.15), rgba(18,140,126,0.08)); border: 1px solid rgba(37,211,102,0.2); }
-        .s-btn.whatsapp i { color: #25d366; }
-        .s-btn.telegram { background: linear-gradient(135deg, rgba(0,136,204,0.15), rgba(0,95,138,0.08)); border: 1px solid rgba(0,136,204,0.2); }
-        .s-btn.telegram i { color: #0088cc; }
-
-        @keyframes iconFloat {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-3px) scale(1.03); }
-        }
-
-        /* ===== دائرة الأيقونات ===== */
-        .icon-orbit {
-            position: relative;
-            width: 100%;
-            min-height: 350px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 8px 0;
-            animation: slideUp 0.6s ease 0.6s forwards;
-            opacity: 0;
-        }
-        .orbit-container {
-            position: relative;
-            width: min(340px, 70vw, 70vh);
-            height: min(340px, 70vw, 70vh);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .orbit-ring {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 1.5px solid var(--primary);
-            box-shadow: 0 0 25px var(--glow);
-            animation: spinRing 35s linear infinite;
-            opacity: 0.3;
-        }
-        .orbit-ring.glow-off { box-shadow: none !important; opacity: 0.08; animation-play-state: paused; }
-        @keyframes spinRing { to { transform: rotate(360deg); } }
-
-        .orbit-center {
-            position: absolute;
-            width: clamp(55px, 13vw, 70px);
-            height: clamp(55px, 13vw, 70px);
-            background: radial-gradient(circle, var(--primary), transparent 75%);
-            border-radius: 50%;
-            box-shadow: 0 0 25px var(--glow-strong);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-            transition: all 0.4s;
-        }
-        .orbit-center.glow-off { box-shadow: none !important; background: radial-gradient(circle, rgba(255,255,255,0.06), transparent 75%); }
-        .orbit-center i { font-size: clamp(1.4rem, 3.5vw, 2rem); color: var(--bg); text-shadow: 0 0 12px rgba(255,255,255,0.4); }
-
-        .orbit-icon {
-            position: absolute;
-            width: clamp(48px, 11vw, 62px);
-            height: clamp(48px, 11vw, 62px);
-            border-radius: 50%;
-            z-index: 3;
-            cursor: pointer;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            animation: iconPop 0.5s ease backwards;
-        }
-        .orbit-icon a {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            text-decoration: none;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255,255,255,0.06);
-            box-shadow: 0 0 12px var(--glow-strong);
-            transition: all 0.4s var(--transition);
-            position: relative;
-        }
-        .orbit-icon a.glow-off { box-shadow: none !important; }
-        
-        .orbit-icon .icon-glow {
-            position: absolute;
-            inset: -3px;
-            border-radius: 50%;
-            background: var(--icon-color);
-            opacity: 0;
-            filter: blur(8px);
-            transition: all 0.6s;
-            z-index: -1;
-        }
-        .orbit-icon:hover .icon-glow {
-            opacity: 0.35;
-            filter: blur(12px);
-        }
-        
-        /* توهج أهدأ وأبطأ للأيقونات */
-        .orbit-icon.glow-sequence {
-            animation: sequenceGlow 5s ease-in-out infinite;
-        }
-        .orbit-icon.glow-sequence:nth-child(3) { animation-delay: 0s; }
-        .orbit-icon.glow-sequence:nth-child(4) { animation-delay: 1s; }
-        .orbit-icon.glow-sequence:nth-child(5) { animation-delay: 2s; }
-        .orbit-icon.glow-sequence:nth-child(6) { animation-delay: 3s; }
-        .orbit-icon.glow-sequence:nth-child(7) { animation-delay: 4s; }
-
-        @keyframes sequenceGlow {
-            0%, 100% { 
-                filter: brightness(1) drop-shadow(0 0 3px var(--icon-color));
-                transform: translate(-50%, -50%) scale(1);
-            }
-            25% {
-                filter: brightness(1.25) drop-shadow(0 0 15px var(--icon-color)) drop-shadow(0 0 30px var(--icon-color));
-                transform: translate(-50%, -50%) scale(1.05);
-            }
-            50% {
-                filter: brightness(1) drop-shadow(0 0 3px var(--icon-color));
-                transform: translate(-50%, -50%) scale(1);
-            }
-            75% {
-                filter: brightness(1.2) drop-shadow(0 0 10px var(--icon-color)) drop-shadow(0 0 20px var(--icon-color));
-                transform: translate(-50%, -50%) scale(1.03);
-            }
-        }
-        
-        .orbit-icon.glow-off.glow-sequence {
-            animation: none !important;
-            filter: none !important;
-        }
-
-        .orbit-icon i {
-            font-size: clamp(22px, 5vw, 34px);
-            color: var(--icon-color);
-            filter: drop-shadow(0 0 4px currentColor);
-            transition: all 0.4s;
-            position: relative;
-            z-index: 1;
-        }
-        .orbit-icon a.glow-off i { filter: none !important; }
-        .orbit-icon:nth-child(3) { --icon-color: #ff0000; animation-delay: 0.1s; }
-        .orbit-icon:nth-child(4) { --icon-color: #25d366; animation-delay: 0.2s; }
-        .orbit-icon:nth-child(5) { --icon-color: #ffffff; animation-delay: 0.3s; }
-        .orbit-icon:nth-child(6) { --icon-color: #0088cc; animation-delay: 0.4s; }
-        .orbit-icon:nth-child(7) { --icon-color: #ff9800; animation-delay: 0.5s; }
-
-        @keyframes iconPop {
-            from { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(-120deg); }
-            to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
-        }
-        .orbit-icon:hover {
-            transform: translate(-50%, -50%) scale(1.15) !important;
-            z-index: 10;
-        }
-        .orbit-icon:hover a {
-            background: rgba(0,0,0,0.9);
-            box-shadow: 0 0 30px var(--icon-color);
-            border-color: var(--icon-color);
-        }
-        .orbit-icon:hover i { 
-            transform: scale(1.1) rotate(5deg); 
-            filter: drop-shadow(0 0 15px currentColor);
-        }
-
-        /* ===== العداد ===== */
-        #counter {
-            text-align: center;
-            font-size: clamp(0.75rem, 1.3vw, 0.85rem);
-            margin: 8px auto 15px;
-            padding: 8px 18px;
-            max-width: 170px;
-            background: var(--card);
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.04);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            backdrop-filter: blur(8px);
-            animation: slideUp 0.6s ease 0.7s forwards;
-            opacity: 0;
-            transition: all 0.4s;
-        }
-
-        /* ===== التعليقات ===== */
-        .comments-wrap {
-            max-width: 100%;
-            margin: 0 auto 20px;
-            padding: 0;
-            animation: slideUp 0.6s ease 0.8s forwards;
-            opacity: 0;
-        }
-        .comments-wrap h3 {
-            font-size: clamp(0.9rem, 2vw, 1.05rem);
-            margin-bottom: 10px;
-            text-align: center;
-            color: var(--primary);
-            text-shadow: 0 0 12px var(--glow-strong);
-        }
-        textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.06);
-            background: rgba(10,10,25,0.6);
-            color: var(--text);
-            resize: vertical;
-            min-height: 80px;
-            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
-            transition: all 0.3s;
-            backdrop-filter: blur(8px);
-        }
-        textarea:focus {
-            box-shadow: 0 0 15px var(--glow-strong);
-            outline: none;
-            border-color: var(--primary);
-        }
-        .submit-btn {
-            background: var(--btn-bg);
-            color: #fff;
-            border: none;
-            padding: 8px 24px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 700;
-            display: block;
-            margin: 10px auto;
-            transition: all 0.3s;
-            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-            min-width: 110px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-        .submit-btn:hover { 
-            transform: translateY(-2px); 
-            box-shadow: 0 6px 20px var(--glow-strong);
-        }
-
-        .comments-box {
-            background: var(--card);
-            border-radius: var(--radius);
-            padding: 14px 16px;
-            margin: 12px auto 20px;
-            max-width: 100%;
-            border: 1px solid rgba(255,255,255,0.04);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            backdrop-filter: blur(10px);
-            animation: slideUp 0.6s ease 0.9s forwards;
-            opacity: 0;
-            transition: all 0.4s;
-        }
-        .comment-item {
-            padding: 10px 12px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            background: rgba(0,0,0,0.12);
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-            transition: 0.3s;
-        }
-        .comment-item:hover { transform: translateY(-2px); background: rgba(0,0,0,0.2); }
-        .comment-date { color: #888; font-size: 0.65rem; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
-        .comment-text { color: var(--text); font-size: clamp(0.78rem, 1.4vw, 0.85rem); line-height: 1.6; }
-        .admin-reply {
-            background: rgba(0,100,255,0.06);
-            border-right: 2px solid #0064ff;
-            padding: 6px 10px;
-            margin-top: 6px;
-            border-radius: 0 6px 6px 0;
-            margin-right: 10px;
-            position: relative;
-        }
-        .admin-reply::before { content: '👑'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; }
-
-        /* ===== إطار الصفحات ===== */
-        .page-frame {
-            position: fixed;
-            inset: 0;
-            background: rgba(5,5,15,0.97);
-            z-index: 2000;
-            display: none;
-            animation: frameIn 0.3s ease;
-            backdrop-filter: blur(12px);
-        }
-        @keyframes frameIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
-        .frame-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 16px;
-            background: rgba(20,20,35,0.95);
-            border-bottom: 1px solid var(--primary);
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .frame-title { font-size: clamp(0.9rem, 2vw, 1.05rem); color: var(--primary); text-shadow: 0 0 12px var(--glow-strong); }
-        .frame-close {
-            background: var(--btn-bg);
-            color: #fff;
-            border: none;
-            padding: 5px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: 0.3s;
-            font-size: 0.8rem;
-        }
-        .frame-close:hover { transform: scale(1.04); box-shadow: 0 4px 15px var(--glow-strong); }
-        .frame-body { width: 100%; height: calc(100% - 56px); }
-        .frame-body iframe { width: 100%; height: 100%; border: none; background: #fff; }
-
-        /* ===== الثيمات البصرية ===== */
-        #matrix-canvas, #particle-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-        .theme-notify {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            background: rgba(0,0,0,0.9);
-            color: var(--primary);
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--primary);
-            box-shadow: 0 0 15px var(--glow-strong);
-            z-index: 1000;
-            transform: translateY(-120px);
-            transition: transform 0.4s ease;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: clamp(0.7rem, 1.3vw, 0.8rem);
-        }
-        .theme-notify.show { transform: translateY(0); }
-
-        .space-char {
-            position: fixed;
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: var(--primary);
-            text-shadow: 0 0 8px currentColor;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0;
-            animation: floatSpace 25s linear infinite;
-        }
-        @keyframes floatSpace {
-            0% { transform: translate(0, 100vh) rotate(0deg) scale(0.3); opacity: 0; }
-            5% { opacity: 0.7; }
-            95% { opacity: 0.7; }
-            100% { transform: translate(calc(100vw * var(--tx)), -100px) rotate(720deg) scale(2); opacity: 0; }
-        }
-
-        /* ===== استجابة محسنة لجميع المقاسات ===== */
-        @media (min-width: 1024px) {
-            .scene { padding: 30px 40px 40px; }
-            .profile-frame { width: 160px; height: 160px; }
-            .orbit-container { width: min(400px, 38vw); height: min(400px, 38vw); }
-            .icon-orbit { min-height: 420px; }
-            .orbit-icon { width: clamp(58px, 6vw, 72px); height: clamp(58px, 6vw, 72px); }
-            .orbit-icon i { font-size: clamp(28px, 3vw, 38px); }
-            .as-btn { font-size: 18px; padding: 10px 20px; }
-            .bio { padding: 24px 36px; font-size: 1.1rem; }
-            .services-grid { padding: 14px; gap: 8px; }
-            .s-btn { padding: 14px 16px; font-size: 0.95rem; }
-        }
-
-        @media (max-width: 1023px) and (min-width: 768px) {
-            .scene { padding: 20px 24px 30px; }
-            .profile-frame { width: 140px; height: 140px; }
-            .orbit-container { width: min(350px, 42vw); height: min(350px, 42vw); }
-            .icon-orbit { min-height: 380px; }
-        }
-
-        @media (max-width: 767px) {
-            .scene { padding: 16px 12px 24px; }
-            .profile-frame { width: 110px; height: 110px; }
-            .as-btn { font-size: 14px; padding: 6px 12px; }
-            .as-popup { min-width: 160px; top: 44px; }
-            .services-grid { gap: 5px; padding: 8px; }
-            .s-btn { padding: 8px 6px; font-size: 0.7rem; gap: 6px; }
-            .s-btn i { font-size: 0.85rem; }
-            .orbit-container { width: min(280px, 72vw); height: min(280px, 72vw); }
-            .icon-orbit { min-height: 300px; }
-            .orbit-icon { width: clamp(44px, 11vw, 52px); height: clamp(44px, 11vw, 52px); }
-            .orbit-icon i { font-size: clamp(20px, 5vw, 26px); }
-            .color-grid { grid-template-columns: 1fr 1fr; }
-            .bio { padding: 14px 16px; font-size: clamp(0.85rem, 2vw, 0.9rem); line-height: 1.8; }
-            .comments-box { padding: 12px; }
-            .submit-btn { padding: 6px 18px; min-width: 90px; font-size: 0.75rem; }
-        }
-
-        @media (max-width: 480px) {
-            .profile-frame { width: 95px; height: 95px; }
-            h1 { font-size: 1.1rem; }
-            h1::before, h1::after { width: 15px; }
-            h1::before { right: -20px; }
-            h1::after { left: -20px; }
-            .as-btn { font-size: 12px; padding: 5px 10px; }
-            .as-popup { min-width: 140px; padding: 8px; top: 38px; }
-            .popup-item { font-size: 0.7rem; padding: 5px 8px; }
-            .services-grid { grid-template-columns: 1fr 1fr; gap: 4px; padding: 6px; }
-            .s-btn { padding: 6px 4px; font-size: 0.65rem; gap: 4px; }
-            .s-btn i { font-size: 0.75rem; }
-            .orbit-container { width: min(220px, 68vw); height: min(220px, 68vw); }
-            .icon-orbit { min-height: 240px; }
-            .orbit-icon { width: clamp(38px, 10vw, 44px); height: clamp(38px, 10vw, 44px); }
-            .orbit-icon i { font-size: clamp(16px, 4.5vw, 20px); }
-            .bio { padding: 12px 14px; font-size: 0.8rem; line-height: 1.7; }
-            #counter { max-width: 140px; font-size: 0.7rem; padding: 6px 12px; }
-            .comments-box { padding: 10px; }
-            .comment-item { padding: 8px 10px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الامبراطور - أيمن أبوزيد</title>
+<meta name="theme-color" content="#0d1514">
+<link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCABAAEADASIAAhEBAxEB/8QAGwAAAwEBAQEBAAAAAAAAAAAAAwQFBgIHAAH/xAAwEAACAQMBBQcDBAMAAAAAAAABAgMABBEhBRIxQXETIjJCUWGRFCOBQ6HB0VKC4f/EABgBAQEBAQEAAAAAAAAAAAAAAAMEAgUB/8QAHxEAAgMAAgIDAAAAAAAAAAAAAQIAAxESITFBBFHB/9oADAMBAAIRAxEAPwDx9FoyrXC4Azijpn/E/IqlRJ2M/Vj9qIIvaiRgnyH5FMJGx/Sb5FUqmyVrMiRj9qGye1UXjI/Sb9qWkGPI3zXjJk9SzYky0FhTUmcZ3Til31GcVMwlSGFCndPSnIUyoJGaW8p6U/br3QeFLWO4FjdRqztmmlCIhLE4AA1NaKGyiiiLR2xn7PAkkbJRT+P5qZsgqt2CD3t1gu764OK3GybnZ1psuDZs94i/VoxnULvAlxhctwG7gGujXirs417FmzZmZtnxyxGWS27EEZEked0HlkHl0rO3tq0EjI6lWHEGvS7naED7KYbSlxHDGIxDDdBkmI08A1B58cVgdq4MoySWCKGz64o2dbNweIlSvWRp8yFLHiNv6pFxhR0qpMAYm14H0qdIO6OlRWCdalthR4D0pqFiFGP2NdGwC6dsNRzA/uuksSB489Ca2qMILWIR5h1vfo07cEgpqMHXNJXG0NpX7GWKORIjwEYIX5o1xZ/chhbvb8qZGc6E03tS9lhCwx9lIi6YVd0j29607HMY4JmtASCi6fySotqbRtJV7Ri6qclHANUHvPrIxOSSX1OfWpk0Mjl3EfhPeLcvanrK0MtsArAYGTrR1WMSVB3I19ARVsZc2Dlb7TdaRk8P4qhJZEZBmGPZs0BrVfNJkegrTqxma3Ue5U7TMCli7MRyX+aWOgJOfyK+hukWMxSKGHEZrgunEJnoaTlB4ZDXEhF7C48m4x9wMVQDxzXTzXEEZEJycDj6HHM451FupsTA8t0CnI+w2lbbrrH28a+fmKMkFoq8lr66EnX97HLeXBhf7UrZ60/sgsqY3mGhyRUXdBcSOoUE6a8cVUsJD3iHCnkaKjA5b7j/ACizVBPQHUbuJBqCxH+o1pJyhzqxPQUw0kuNZ0I9x/ylHwTnfX4IqljIq1yf/9k=" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1514;--bg2:#121d1c;--card:rgba(20,32,31,.78);--line:rgba(255,255,255,.08);--text:#e6efed;--muted:#8fa5a1;--p:#5eead4;--s:#f0b36b;--r:18px;--font:'Tajawal',system-ui,sans-serif}
+[data-theme=night]{}
+[data-theme=amber]{--bg:#16120d;--bg2:#1e1810;--card:rgba(34,27,18,.8);--text:#f1e8da;--muted:#ab9d86;--p:#f0b36b;--s:#e8815a;--line:rgba(255,240,210,.09)}
+[data-theme=sea]{--bg:#0a121c;--bg2:#0f1b2a;--card:rgba(17,30,46,.8);--text:#e4edf7;--muted:#8aa0b8;--p:#6cb6ff;--s:#7de3d0;--line:rgba(200,225,255,.09)}
+[data-theme=violet]{--bg:#120f1c;--bg2:#1a1527;--card:rgba(28,22,43,.8);--text:#ece8f6;--muted:#a096ba;--p:#b6a1ff;--s:#ff9ec4;--line:rgba(225,215,255,.09)}
+[data-theme=paper]{--bg:#f3efe6;--bg2:#ebe5d8;--card:rgba(255,253,247,.85);--text:#24302e;--muted:#69766f;--p:#0f766e;--s:#b45309;--line:rgba(36,48,46,.12)}
+[data-theme=cyber]{--bg:#0b0713;--bg2:#140c24;--card:rgba(24,13,44,.78);--text:#f0e9ff;--muted:#a995cf;--p:#22d3ee;--s:#f472b6;--line:rgba(244,114,182,.18)}
+[data-theme=sunset]{--bg:#150d10;--bg2:#201318;--card:rgba(38,21,27,.8);--text:#fbebe6;--muted:#b89a96;--p:#fb7185;--s:#fbbf24;--line:rgba(255,200,190,.1)}
+[data-theme=ink]{--bg:#050505;--bg2:#0b0b0b;--card:rgba(16,16,16,.85);--text:#e8e8e8;--muted:#8a8a8a;--p:#e8e8e8;--s:#a3e635;--line:rgba(255,255,255,.1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;transition:background .5s,color .5s;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vmax 50vmax at 80% 0%,color-mix(in srgb,var(--p) 14%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at 0% 100%,color-mix(in srgb,var(--s) 10%,transparent),transparent 70%),var(--bg)}
+svg.i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+svg.b{fill:currentColor;stroke:none}
+button{font-family:inherit;color:inherit;cursor:pointer}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.35}
+canvas#intro{position:fixed;inset:0;width:100%;height:100%;z-index:500;background:#0e0e10;transition:opacity .6s}
+canvas#intro.out{opacity:0;pointer-events:none}
+.scene{width:100%;max-width:760px;padding:28px 16px 20px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+body.ready .reveal{opacity:1;transform:none}
+body.ready .reveal:nth-child(2){transition-delay:.08s}body.ready .reveal:nth-child(3){transition-delay:.16s}body.ready .reveal:nth-child(4){transition-delay:.24s}body.ready .reveal:nth-child(5){transition-delay:.32s}body.ready .reveal:nth-child(6){transition-delay:.4s}
+/* menu */
+.menu{position:fixed;top:14px;left:14px;z-index:200}
+.menu-btn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(10px);color:var(--p);font-weight:700;font-size:15px;letter-spacing:.5px;transition:transform .2s,border-color .2s}
+.menu-btn:hover{transform:scale(1.05);border-color:var(--p)}
+.panel{position:absolute;top:54px;left:0;width:260px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top left;transition:.22s}
+.panel.open{opacity:1;visibility:visible;transform:none}
+.panel h4{font-size:.78rem;color:var(--muted);font-weight:500;margin:2px 4px 8px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sw{border:2px solid transparent;border-radius:10px;height:44px;position:relative;overflow:hidden;font-size:.68rem;font-weight:500;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.sw[aria-pressed=true]{border-color:var(--p)}
+.sw i{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;inset-inline-start:6px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;background:transparent;border:1px solid var(--line);border-radius:10px;font-size:.85rem;margin-top:6px}
+.opt:hover{border-color:var(--p)}
+.opt b{color:var(--p);font-weight:500;font-size:.78rem}
+/* header */
+header{text-align:center;padding-top:6px}
+.avatar{width:128px;height:128px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,var(--p),var(--s),var(--p));animation:spin 14s linear infinite}
+.avatar div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg);animation:spin 14s linear infinite reverse}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(1.35rem,4.5vw,1.9rem);font-weight:700;letter-spacing:.2px}
+.bio{margin:16px 0;padding:18px 22px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(8px);font-size:1rem;color:var(--text)}
+.bio span{color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.act{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.98rem;font-weight:500;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s,background .2s;text-decoration:none;color:var(--text)}
+.act svg{color:var(--p)}
+.act{position:relative;overflow:hidden}.act::after,.bio::after{content:"";position:absolute;inset:0;background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--p) 22%,transparent),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}.act:hover::after,.bio:hover::after{opacity:1}.bio{position:relative;overflow:hidden}
+.act:hover{transform:translateY(-3px);border-color:var(--p)}.tag{display:inline-block;min-height:1.7em;color:var(--p);font-size:.95rem;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace}.tag::after{content:"";display:inline-block;width:2px;height:1em;background:var(--p);margin-inline-start:3px;vertical-align:-.15em;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.act:active{transform:scale(.98)}
+/* orbit */
+.scene{overflow-x:clip}
+.orbit{position:relative;width:min(88vw,330px);aspect-ratio:1;margin:22px auto 8px}
+.ring{position:absolute;inset:12%;border-radius:50%;border:1px dashed var(--line)}
+.core{position:absolute;inset:38%;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--p);animation:breathe 4s ease-in-out infinite}
+.core svg{width:34%;height:34%}
+@keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 30px color-mix(in srgb,var(--p) 30%,transparent)}}
+.spinner{position:absolute;inset:0;animation:spin 38s linear infinite}
+.slot{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--rad) * -1))}
+.slot a{position:absolute;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2);border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);backdrop-filter:blur(6px);transform:rotate(calc(var(--a) * -1));animation:upright 38s linear infinite,bob 3.4s ease-in-out infinite;animation-delay:0s,var(--d);transition:box-shadow .25s}
+.slot a svg{width:46%;height:46%}
+.slot a:hover{box-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+@keyframes upright{from{rotate:0deg}to{rotate:-360deg}}
+@keyframes bob{0%,100%{translate:0 -6px}50%{translate:0 6px}}
+.orbit:hover .spinner,.orbit:hover .slot a{animation-play-state:paused}
+/* visits + comments */
+.meta{text-align:center;color:var(--muted);font-size:.85rem;margin:6px 0 20px}
+.meta b{color:var(--p);font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;backdrop-filter:blur(8px)}
+.box h3{font-size:.95rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.box h3 svg{color:var(--p)}
+textarea{width:100%;min-height:84px;resize:vertical;padding:11px 12px;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem}
+textarea:focus{outline:none;border-color:var(--p)}
+.send{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;border:none;background:var(--p);color:var(--bg);font-weight:700;font-size:.92rem}
+.send:active{transform:scale(.97)}
+.c{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent);margin-top:8px;font-size:.92rem}
+.c small{display:block;color:var(--muted);font-size:.72rem}
+.c.r{margin-inline-start:16px;border-inline-start:2px solid var(--p)}
+.empty{color:var(--muted);text-align:center;font-size:.9rem}
+/* frame */
+.frame{position:fixed;inset:0;z-index:300;background:var(--bg);display:none;flex-direction:column}
+.frame.open{display:flex}
+.fh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.fh button{display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:.88rem}
+.frame iframe{flex:1;border:0;width:100%;background:#fff}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--bg2);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:400}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.skip{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:510;color:var(--muted);font-size:.78rem;background:none;border:none;transition:opacity .4s}
+footer a,body>div:last-of-type a{color:var(--muted)!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:9}
+.act{will-change:transform}
+.bio{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--g,0deg),var(--p),transparent 30%,var(--s),transparent 70%,var(--p)) border-box;animation:gr 8s linear infinite}
+@property --g{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes gr{to{--g:360deg}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+.still *{animation-play-state:paused!important}
+</style>
 </head>
 <body>
+<canvas id="bg"></canvas>
+<canvas id="intro"></canvas>
+<button class="skip" id="skip">اضغط للتخطي</button>
+<div class="toast" id="toast"></div>
 
-    <!-- الإشعارات -->
-    <div id="notify" class="theme-notify"><i class="fas fa-info-circle"></i><span id="notifyMsg">🔴 جاهز</span></div>
+<div class="frame" id="frame"><div class="fh"><b id="ft"></b><button id="fc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> إغلاق</button></div><iframe id="fi" title="" loading="lazy"></iframe></div>
 
-    <!-- إطار الصفحات -->
-    <div id="pageFrame" class="page-frame">
-        <div class="frame-header">
-            <span class="frame-title" id="frameTitle"></span>
-            <button class="frame-close" onclick="closeFrame()"><i class="fas fa-times"></i> إغلاق</button>
-        </div>
-        <div class="frame-body"><iframe id="frameContent" src=""></iframe></div>
-    </div>
+<div class="menu">
+  <button class="menu-btn" id="mb" aria-label="الإعدادات" aria-expanded="false">AS</button>
+  <div class="panel" id="pn">
+    <h4>الثيم</h4>
+    <div class="themes" id="themes"></div>
+    <h4>الخلفية</h4>
+    <button class="opt" id="fxb"><span>تأثير الخلفية</span><b id="fxl"></b></button>
+    <button class="opt" id="mot"><span>الحركة</span><b id="mol"></b></button>
+  </div>
+</div>
 
-    <!-- زر AS -->
-    <div class="as-wrapper">
-        <div class="as-btn pulse-glow" id="asBtn">AS</div>
-        <div class="as-popup" id="asPopup">
-            <h4><i class="fas fa-palette"></i> خيارات التخصيص</h4>
-
-            <button class="popup-item" onclick="toggleColors()"><i class="fas fa-fill-drip"></i> تغيير اللون</button>
-            <div class="color-grid" id="colorGrid" style="display:none;">
-                <button class="color-btn c-red" onclick="setColor('red')">أحمر</button>
-                <button class="color-btn c-blue" onclick="setColor('blue')">أزرق</button>
-                <button class="color-btn c-white" onclick="setColor('white')">أبيض</button>
-                <button class="color-btn c-black" onclick="setColor('black')">أسود</button>
-            </div>
-
-            <hr class="popup-divider">
-
-            <button class="popup-item" onclick="toggleThemes()"><i class="fas fa-layer-group"></i> تغيير الثيم</button>
-            <div id="themeList" style="display:none;">
-                <button class="popup-item" onclick="setTheme('none')"><i class="fas fa-times-circle"></i> إيقاف الكل</button>
-                <button class="popup-item" onclick="setTheme('matrix')"><i class="fas fa-code"></i> تساقط المصفوفة</button>
-                <button class="popup-item" onclick="setTheme('space')"><i class="fas fa-rocket"></i> تأثير الفضاء</button>
-                <button class="popup-item" onclick="setTheme('particle')"><i class="fas fa-network-wired"></i> شبكة الجسيمات</button>
-            </div>
-
-            <hr class="popup-divider">
-
-            <button class="lights-toggle" id="lightsToggle" onclick="toggleLights()">
-                <i class="fas fa-lightbulb"></i> <span id="lightsLabel">إطفاء الأنوار</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- المحتوى -->
-    <div class="scene">
-        <header>
-            <div class="profile-wrap">
-                <div class="profile-frame" id="profileFrame">
-                    <img id="profile-img" src="img.jpg" alt="أيمن أبوزيد">
-                </div>
-                <h1>أيمن أبوزيد (الامبراطور)</h1>
-            </div>
-        </header>
-
-        <div class="bio" id="bioBox">
-            <p>الاسم: أيمن أبوذيد من الاسكندريه – مصر.<br>
-            الاهتمامات: التطور التكنولوجي، الاختراق الأخلاقي.<br>
-            الأمن السيبراني، أمن المعلومات، تطوير برمجيات بلغة PY & HTML & JS</p>
-        </div>
-
-        <!-- أزرار الخدمات المتصلة -->
-        <div class="services-container">
-            <div class="services-grid" id="servicesGrid">
-                <button class="s-btn projects" onclick="openFrame('مشاريعي', 'https://alambrator100k.github.io/My-projects/')">
-                    <i class="fas fa-project-diagram"></i> مشاريعي
-                </button>
-                <button class="s-btn services" onclick="openFrame('طلب خدمة إلكترونية', 'https://alambrator100k.github.io/Services/')">
-                    <i class="fas fa-laptop-code"></i> طلب خدمة
-                </button>
-                <button class="s-btn whatsapp" onclick="window.open('https://wa.me/qr/ZXYW3OTCX35TO1', '_blank')">
-                    <i class="fab fa-whatsapp"></i> واتساب
-                </button>
-                <button class="s-btn telegram" onclick="window.open('https://t.me/A_S_10k', '_blank')">
-                    <i class="fab fa-telegram"></i> تلجرام
-                </button>
-            </div>
-        </div>
-
-        <!-- دائرة الأيقونات -->
-        <div class="icon-orbit">
-            <div class="orbit-container" id="orbitContainer">
-                <div class="orbit-ring" id="orbitRing"></div>
-                <div class="orbit-center" id="orbitCenter"><i class="fas fa-user-astronaut"></i></div>
-            </div>
-        </div>
-
-        <div id="counter"><i class="fas fa-eye"></i> الزيارات: <span id="visitCount">0</span></div>
-
-        <div class="comments-wrap">
-            <h3><i class="fas fa-comment-alt"></i> أضف تعليق:</h3>
-            <form id="commentForm">
-                <textarea name="comment" required placeholder="اكتب تعليقك هنا..."></textarea>
-                <button class="submit-btn" type="submit"><i class="fas fa-paper-plane"></i> إرسال</button>
-            </form>
-        </div>
-
-        <div class="comments-box">
-            <h3 style="text-align:center;color:var(--primary);margin-bottom:10px;text-shadow:0 0 12px var(--glow-strong);font-size:clamp(0.9rem,2vw,1.05rem);">
-                <i class="fas fa-comments"></i> التعليقات:
-            </h3>
-            <div id="commentsDisplay">لا توجد تعليقات</div>
-        </div>
-    </div>
-
-    <canvas id="matrix-canvas"></canvas>
-    <canvas id="particle-canvas"></canvas>
-
-    <script>
-        // ===== الإعدادات =====
-        let currentTheme = 'none';
-        let currentColor = 'default';
-        let lightsOn = true;
-        let spaceInterval = null;
-        let particleNetwork = [];
-        let isMatrixRunning = false;
-        let isParticleRunning = false;
-
-        // ===== تحميل الإعدادات =====
-        function loadSettings() {
-            try {
-                const saved = localStorage.getItem('as_settings');
-                if (saved) {
-                    const s = JSON.parse(saved);
-                    currentTheme = s.theme || 'none';
-                    currentColor = s.color || 'default';
-                    lightsOn = s.lights !== undefined ? s.lights : true;
-                    if (currentColor !== 'default') {
-                        document.documentElement.setAttribute('data-theme', currentColor);
-                    }
-                    if (currentTheme !== 'none') setTheme(currentTheme, true);
-                    if (!lightsOn) applyLightsOff();
-                }
-            } catch(e) { console.warn('Error loading settings:', e); }
-        }
-        function saveSettings() {
-            try { localStorage.setItem('as_settings', JSON.stringify({ theme: currentTheme, color: currentColor, lights: lightsOn })); } catch(e) {}
-        }
-
-        // ===== زر AS =====
-        const asBtn = document.getElementById('asBtn');
-        const asPopup = document.getElementById('asPopup');
-
-        asBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            asPopup.classList.toggle('active');
-            document.getElementById('colorGrid').style.display = 'none';
-            document.getElementById('themeList').style.display = 'none';
-        });
-        document.addEventListener('click', () => asPopup.classList.remove('active'));
-        asPopup.addEventListener('click', (e) => e.stopPropagation());
-
-        function toggleColors() {
-            const g = document.getElementById('colorGrid');
-            g.style.display = g.style.display === 'none' ? 'grid' : 'none';
-            document.getElementById('themeList').style.display = 'none';
-        }
-        function toggleThemes() {
-            const t = document.getElementById('themeList');
-            t.style.display = t.style.display === 'none' ? 'block' : 'none';
-            document.getElementById('colorGrid').style.display = 'none';
-        }
-
-        // ===== الألوان =====
-        function setColor(color) {
-            currentColor = color;
-            document.documentElement.setAttribute('data-theme', color);
-            saveSettings();
-            notify(`🎨 تم تغيير اللون إلى: ${color}`);
-            asPopup.classList.remove('active');
-            if (currentTheme !== 'none') {
-                const tempTheme = currentTheme;
-                setTheme('none', true);
-                setTimeout(() => setTheme(tempTheme, true), 50);
-            }
-            if (!lightsOn) applyLightsOff();
-            updateASButton();
-            updateProfileFrame();
-        }
-
-        function updateASButton() {
-            if (lightsOn) {
-                asBtn.classList.add('pulse-glow');
-                asBtn.classList.remove('glow-off');
-            } else {
-                asBtn.classList.remove('pulse-glow');
-                asBtn.classList.add('glow-off');
-            }
-        }
-
-        function updateProfileFrame() {
-            const frame = document.getElementById('profileFrame');
-            if (lightsOn) {
-                frame.classList.remove('glow-off');
-            } else {
-                frame.classList.add('glow-off');
-            }
-        }
-
-        // ===== الثيمات البصرية =====
-        function setTheme(theme, silent = false) {
-            switch(currentTheme) {
-                case 'space': if (spaceInterval) clearInterval(spaceInterval); document.querySelectorAll('.space-char').forEach(el => el.remove()); break;
-                case 'matrix': matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height); isMatrixRunning = false; break;
-                case 'particle': particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height); isParticleRunning = false; break;
-            }
-            currentTheme = theme;
-            saveSettings();
-
-            if (!silent) {
-                const names = { 'none': '🔴 جميع الثيمات معطلة', 'matrix': '🟢 تساقط المصفوفة مفعل', 'space': '🔵 تأثير الفضاء مفعل', 'particle': '🟣 شبكة الجسيمات مفعلة' };
-                notify(names[theme] || theme);
-            }
-
-            switch(theme) {
-                case 'none': break;
-                case 'matrix': isMatrixRunning = true; drawMatrix(); break;
-                case 'space': spaceInterval = setInterval(createSpaceChar, 350); for(let i=0;i<10;i++) setTimeout(createSpaceChar, i*120); break;
-                case 'particle': isParticleRunning = true; initParticles(); drawParticles(); break;
-            }
-            asPopup.classList.remove('active');
-            if (!lightsOn) applyLightsOff();
-        }
-
-        // ===== إطفاء الأنوار =====
-        function toggleLights() {
-            lightsOn = !lightsOn;
-            saveSettings();
-            document.getElementById('lightsLabel').textContent = lightsOn ? 'إطفاء الأنوار' : 'تشغيل الأنوار';
-            if (lightsOn) {
-                applyLightsOn();
-                notify('💡 تم تشغيل الأنوار');
-            } else {
-                applyLightsOff();
-                notify('🌙 تم إطفاء الأنوار');
-            }
-            asPopup.classList.remove('active');
-        }
-
-        function applyLightsOff() {
-            asBtn.classList.add('glow-off');
-            asBtn.classList.remove('pulse-glow');
-            document.getElementById('profileFrame').classList.add('glow-off');
-            document.getElementById('bioBox').classList.add('glow-off');
-            document.getElementById('servicesGrid').classList.add('glow-off');
-            document.getElementById('orbitRing').classList.add('glow-off');
-            document.getElementById('orbitCenter').classList.add('glow-off');
-            document.querySelectorAll('.orbit-icon').forEach(el => {
-                el.classList.add('glow-off');
-                el.classList.remove('glow-sequence');
-            });
-            document.querySelectorAll('.orbit-icon a').forEach(el => el.classList.add('glow-off'));
-        }
-
-        function applyLightsOn() {
-            asBtn.classList.remove('glow-off');
-            asBtn.classList.add('pulse-glow');
-            document.getElementById('profileFrame').classList.remove('glow-off');
-            document.getElementById('bioBox').classList.remove('glow-off');
-            document.getElementById('servicesGrid').classList.remove('glow-off');
-            document.getElementById('orbitRing').classList.remove('glow-off');
-            document.getElementById('orbitCenter').classList.remove('glow-off');
-            document.querySelectorAll('.orbit-icon').forEach(el => {
-                el.classList.remove('glow-off');
-                el.classList.add('glow-sequence');
-            });
-            document.querySelectorAll('.orbit-icon a').forEach(el => el.classList.remove('glow-off'));
-        }
-
-        function notify(msg) {
-            const el = document.getElementById('notify');
-            document.getElementById('notifyMsg').textContent = msg;
-            el.classList.add('show');
-            clearTimeout(el._timer);
-            el._timer = setTimeout(() => el.classList.remove('show'), 2500);
-        }
-
-        // ===== مصفوفة الشفرة =====
-        const matrixCanvas = document.getElementById('matrix-canvas');
-        const matrixCtx = matrixCanvas.getContext('2d');
-
-        function resizeMatrix() {
-            matrixCanvas.width = window.innerWidth;
-            matrixCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeMatrix);
-        resizeMatrix();
-
-        const chars = "◆◈◇⑅✯☯☽♘♛♖♟♞֍֎※⇝❃❆❅✰✵✧⚝☄☼☃☠☣☢𖤐𖣔☯@#$%&*";
-        const fontSz = 13;
-        let cols = Math.floor(matrixCanvas.width / fontSz);
-        const drops = Array(cols).fill(1);
-
-        function drawMatrix() {
-            if (!isMatrixRunning) { matrixCtx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height); return; }
-            matrixCtx.fillStyle = 'rgba(5,5,15,0.025)';
-            matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-            cols = Math.floor(matrixCanvas.width / fontSz);
-            for(let i=0; i<cols; i++) {
-                const ch = chars[Math.floor(Math.random() * chars.length)];
-                const depth = Math.random() * 0.8 + 0.2;
-                const val = Math.floor(50 + depth * 205);
-                matrixCtx.fillStyle = `rgba(0, ${val}, 0, ${depth * 0.7})`;
-                const sz = fontSz * (0.5 + depth * 0.5);
-                matrixCtx.font = `${sz}px monospace`;
-                const x = i * fontSz;
-                if(drops[i] * fontSz > matrixCanvas.height || Math.random() > 0.96) drops[i] = 0;
-                matrixCtx.fillText(ch, x, drops[i] * fontSz);
-                drops[i]++;
-            }
-            if(isMatrixRunning) requestAnimationFrame(drawMatrix);
-        }
-
-        // ===== الفضاء =====
-        function createSpaceChar() {
-            if(currentTheme !== 'space') return;
-            const el = document.createElement('div');
-            el.className = 'space-char';
-            el.textContent = chars[Math.floor(Math.random() * chars.length)];
-            const colors = ['#00ff88', '#8822ff', '#ff9933', '#33cc33', '#0088cc', '#ff3366', '#00e5ff'];
-            el.style.color = colors[Math.floor(Math.random() * colors.length)];
-            el.style.left = `${Math.random() * 100}vw`;
-            el.style.setProperty('--tx', Math.random() * 2 - 1);
-            el.style.fontSize = `${Math.random() * 0.4 + 0.6}rem`;
-            const dur = Math.random() * 14 + 18;
-            el.style.animationDuration = `${dur}s`;
-            document.body.appendChild(el);
-            setTimeout(() => { if(el.parentNode) el.remove(); }, dur * 1000);
-        }
-
-        // ===== شبكة الجسيمات =====
-        const particleCanvas = document.getElementById('particle-canvas');
-        const particleCtx = particleCanvas.getContext('2d');
-
-        function resizeParticles() {
-            particleCanvas.width = window.innerWidth;
-            particleCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeParticles);
-        resizeParticles();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * particleCanvas.width;
-                this.y = Math.random() * particleCanvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.sx = Math.random() * 1.2 - 0.6;
-                this.sy = Math.random() * 1.2 - 0.6;
-                this.color = `hsl(${Math.random() * 60 + 120}, 70%, 50%)`;
-            }
-            update() {
-                this.x += this.sx; this.y += this.sy;
-                if(this.x > particleCanvas.width) this.sx = -Math.abs(this.sx);
-                if(this.x < 0) this.sx = Math.abs(this.sx);
-                if(this.y > particleCanvas.height) this.sy = -Math.abs(this.sy);
-                if(this.y < 0) this.sy = Math.abs(this.sy);
-            }
-            draw() {
-                particleCtx.fillStyle = this.color;
-                particleCtx.beginPath();
-                particleCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                particleCtx.fill();
-            }
-        }
-
-        function initParticles() {
-            particleNetwork = [];
-            const count = Math.floor((particleCanvas.width * particleCanvas.height) / 18000);
-            for(let i=0; i<Math.max(count, 25); i++) particleNetwork.push(new Particle());
-        }
-
-        function drawParticles() {
-            if(!isParticleRunning) { particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height); return; }
-            particleCtx.fillStyle = 'rgba(5,5,15,0.025)';
-            particleCtx.fillRect(0, 0, particleCanvas.width, particleCanvas.height);
-            particleNetwork.forEach(p => { p.update(); p.draw(); });
-            particleCtx.strokeStyle = 'rgba(0, 255, 136, 0.03)';
-            particleCtx.lineWidth = 0.5;
-            for(let i=0; i<particleNetwork.length; i++) {
-                for(let j=i+1; j<particleNetwork.length; j++) {
-                    const dx = particleNetwork[i].x - particleNetwork[j].x;
-                    const dy = particleNetwork[i].y - particleNetwork[j].y;
-                    if(Math.sqrt(dx*dx + dy*dy) < 100) {
-                        particleCtx.beginPath();
-                        particleCtx.moveTo(particleNetwork[i].x, particleNetwork[i].y);
-                        particleCtx.lineTo(particleNetwork[j].x, particleNetwork[j].y);
-                        particleCtx.stroke();
-                    }
-                }
-            }
-            if(isParticleRunning) requestAnimationFrame(drawParticles);
-        }
-
-        // ===== دائرة الأيقونات =====
-        function setupIcons() {
-            const container = document.getElementById('orbitContainer');
-            if(!container) return;
-            document.querySelectorAll('.orbit-icon').forEach(el => el.remove());
-
-            const icons = [
-                { icon: 'fab fa-youtube', color: '#ff0000', url: 'https://youtube.com/@alambrator_as?si=AxHk4jU5pw-KGo-R' },
-                { icon: 'fab fa-whatsapp', color: '#25d366', url: 'https://whatsapp.com/channel/0029Vasyo14F6sn0brA3PY0T' },
-                { icon: 'fab fa-github', color: '#ffffff', url: 'https://github.com/Alambrator100k' },
-                { icon: 'fab fa-telegram-plane', color: '#0088cc', url: 'https://t.me/as_bot_as' },
-                { icon: 'fab fa-blogger-b', color: '#ff9800', url: 'https://alambratoras.blogspot.com/?m=1' }
-            ];
-
-            const radius = container.offsetWidth / 2.2;
-            const size = Math.min(container.offsetWidth * 0.15, 62);
-            const count = icons.length;
-
-            icons.forEach((data, i) => {
-                const angle = (i * 360 / count - 90) * Math.PI / 180;
-                const x = Math.cos(angle) * radius;
-                const y = Math.sin(angle) * radius;
-
-                const div = document.createElement('div');
-                div.className = 'orbit-icon';
-                div.style.setProperty('--icon-color', data.color);
-                div.style.left = `calc(50% + ${x}px)`;
-                div.style.top = `calc(50% + ${y}px)`;
-                div.style.width = `${size}px`;
-                div.style.height = `${size}px`;
-                div.style.animationDelay = `${i * 0.15}s`;
-                
-                if (lightsOn) {
-                    div.classList.add('glow-sequence');
-                }
-
-                const a = document.createElement('a');
-                a.href = data.url;
-                a.target = '_blank';
-                a.rel = 'noopener';
-                
-                const glowLayer = document.createElement('div');
-                glowLayer.className = 'icon-glow';
-                a.appendChild(glowLayer);
-
-                const el = document.createElement('i');
-                el.className = data.icon;
-                a.appendChild(el);
-                div.appendChild(a);
-                container.appendChild(div);
-            });
-            
-            if (!lightsOn) {
-                document.querySelectorAll('.orbit-icon').forEach(el => {
-                    el.classList.add('glow-off');
-                    el.classList.remove('glow-sequence');
-                });
-                document.querySelectorAll('.orbit-icon a').forEach(el => el.classList.add('glow-off'));
-            }
-        }
-
-        // ===== عداد الزيارات =====
-        function updateVisits() {
-            let v = localStorage.getItem('visits');
-            v = v ? parseInt(v) + 1 : 1;
-            localStorage.setItem('visits', v);
-            document.getElementById('visitCount').textContent = v;
-        }
-
-        // ===== التعليقات =====
-        const WEB3FORMS_KEY = 'b5758428-ad23-4c5c-9f07-d4da8838141c';
-        let lastId = 0;
-
-        function loadComments() {
-            const data = localStorage.getItem('comments');
-            const display = document.getElementById('commentsDisplay');
-            if(!data || data === '[]') { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; return; }
-            try {
-                const comments = JSON.parse(data);
-                if(comments.length === 0) { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; return; }
-                lastId = comments.reduce((max, c) => Math.max(max, c.id || 0), 0);
-                display.innerHTML = '';
-                comments.forEach(c => {
-                    const div = document.createElement('div');
-                    div.className = 'comment-item';
-                    div.innerHTML = `
-                        <div class="comment-date"><i class="far fa-clock"></i> ${c.date}</div>
-                        <div class="comment-text">${c.text}</div>
-                    `;
-                    if(c.replies && c.replies.length > 0) {
-                        c.replies.forEach(r => {
-                            const reply = document.createElement('div');
-                            reply.className = 'admin-reply';
-                            reply.innerHTML = `
-                                <div style="color:#888;font-size:0.6rem;margin-bottom:2px;"><i class="far fa-clock"></i> ${r.date}</div>
-                                <div>${r.text}</div>
-                            `;
-                            div.appendChild(reply);
-                        });
-                    }
-                    display.appendChild(div);
-                });
-            } catch(e) { display.innerHTML = '<div class="comment-item">لا توجد تعليقات</div>'; }
-        }
-
-        async function sendToWeb3Forms(text, id) {
-            const date = new Date().toLocaleString('ar-EG');
-            try {
-                await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        access_key: WEB3FORMS_KEY,
-                        subject: `💬 تعليق جديد (ID: ${id}) - موقع AS`,
-                        from_name: 'ALAMBRATOR - AS',
-                        message: `${text}\n\n📅 ${date}`
-                    })
-                });
-            } catch(e) { console.error(e); }
-        }
-
-        document.getElementById('commentForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const text = this.comment.value.trim();
-            if(!text) return;
-            const date = new Date().toLocaleString('ar-EG');
-            lastId++;
-            await sendToWeb3Forms(text, lastId);
-            let comments = localStorage.getItem('comments');
-            comments = comments && comments !== '[]' ? JSON.parse(comments) : [];
-            comments.push({ id: lastId, text, date, replies: [] });
-            localStorage.setItem('comments', JSON.stringify(comments));
-            this.comment.value = '';
-            loadComments();
-        });
-
-        // ===== الإطار =====
-        function openFrame(title, url) {
-            document.getElementById('frameTitle').textContent = title;
-            document.getElementById('frameContent').src = url;
-            document.getElementById('pageFrame').style.display = 'block';
-            document.body.style.overflow = 'hidden';
-        }
-        function closeFrame() {
-            document.getElementById('pageFrame').style.display = 'none';
-            document.getElementById('frameContent').src = '';
-            document.body.style.overflow = '';
-        }
-
-        // ===== التهيئة =====
-        window.addEventListener('DOMContentLoaded', () => {
-            loadSettings();
-            updateVisits();
-            loadComments();
-            setTimeout(setupIcons, 150);
-            let resizeTimer;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(setupIcons, 350);
-            });
-            if(currentTheme === 'matrix') { isMatrixRunning = true; drawMatrix(); }
-            if(currentTheme === 'particle') { isParticleRunning = true; initParticles(); drawParticles(); }
-            if(currentTheme === 'space') {
-                spaceInterval = setInterval(createSpaceChar, 350);
-                for(let i=0; i<10; i++) setTimeout(createSpaceChar, i*120);
-            }
-            if(!lightsOn) applyLightsOff();
-            updateASButton();
-            updateProfileFrame();
-            console.log('🚀 الامبراطور جاهز!');
-        });
-
-        window.setTheme = setTheme;
-        window.setColor = setColor;
-        window.toggleColors = toggleColors;
-        window.toggleThemes = toggleThemes;
-        window.toggleLights = toggleLights;
-        window.openFrame = openFrame;
-        window.closeFrame = closeFrame;
-    </script>
-<style id="alambrator-footer-fix">body{flex-direction:column !important}</style>
+<main class="scene" id="scene">
+  <header class="reveal" id="hd">
+    <div class="avatar"><div><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAEAAQADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAgMBBAUABgf/xAA/EAABBAADBgMGBAQEBgMAAAABAAIDEQQSIQUxQVFhcRMigQYUMlKRoSNCU2IkM3KxFZLB0RY0Q2OC4QeTov/EABoBAAMBAQEBAAAAAAAAAAAAAAIDBAEFAAb/xAAsEQACAgEEAgEDAgcBAAAAAAAAAQIRAwQhMUESUWEFEyIycRQjgZGhsfAk/9oADAMBAAIRAxEAPwD4iCDvC4KQAiAHNNAOAHNEG8iFAb1UgdUSBZOUqaUgdVOvNagbIRUpAJRDMiSBbBAUgIgSupEkDZFKaUgKQOi2jLBpTSIBSB0W0ZYFKaR+i70C2jLF0upM9FFL1G2LpcjpdSyjbF0oRkKKKyjUwENJmVCQho1MClFI66qCAhCTArqhI6o6UEHksCQshCQmU5QQShCTApRSIt5lChCQYaVIC4BEByKIBs4IgOy4A8wpA7IkCSAiDQoA6IgiQJwbu6qaorgiARIGzmgnipCkN0tEAiSBsgBSAiDdFICJIGwQFICMNU5VtA+Qul1JgapyraPWLy6WopNpRS9R6xVKKTaQlqyjUxRBUEJpBQkFDQSYpQmEIaQtBJiyKXIiChIQ0EgbQm0RQ0hYSBNoSCj15oT3QhpgUhpGQOaHRCEhlLgEQBvQhFbuiICwQiCkHopbSJIFs4IgpGXqiaAiSAbOCIKABW9GGjmjSBbOBNUiAUhreaNrRzRJANghG0CkQYOaINHNGkLcgQEQCICkQaiSBbAropDTyRhqmiioHyFZTyUUeSfR5qMt8V6j3kIo8kOqeWdUOUc0NBKQk2gNp5aOaAtHNC0GmJNoCnFoQEBA0GmKPdCQOJTCAgNckDQxMWQOaEgIyoN9EDDQogISBwTD3QurmgYaYuihIRnL1QkjkhDQyx8qIZeqEA8lIB5IgGGMvMqHPykAC7XBDJ8TVt7GJbhCV3yKRK/5Exnw1bRR4hMBN1bPojV+wG16EiV/yIhM/wDTTSdw8unIJgeSPhZ9EST9gOS9CRNJ+n90Qnk/ST2PoVkZ9ETXftbvvcjSfsByXoQMRJ+kjGIl/S+6sA2CMrdTe5NYf2M+iNJ+xbmvRUE8v6P3Rieb9D7q3Wb8rR2CJsfRMUZexbyR9FQTTfofdT4836H3V4RdFPhdEShL2B9yPooePL+h91BxEv6B+qv+F0QmLoveEvZqyR9FEzyfon6oTiH/AKJ+qumPollnRA4y9hqcfRTOId+ifqhM5/SKtkdB9Etw6BA1L2GpR9FUzn9MoDP/ANsqyR0CWRfAIH5exicfQgzfsKAy/sKcW6+qOIWXNptDiW2gpvsZaXRTMv7ChMv7CrUrHMG4VzpJLjW5v0QOw4tPoBrw4HRQT0URDR3dSQOaHoPawC7oEJcUZDeZQnL1QsJDW/1FGL+cILHJSFqFtBiwOCCXWRiIIZPjYi6PLksRGiWlGWZtRv7hBHWfVODW7zdnTSkxCZOmC2NxoAb+qY2F91l+6IRM5n6hG2HQn6eYI1EW5kCB+um7qpa1Mbh31+X/ADBS1hDb031vTFEX5fJzGWnMYuayuKfGzVNjETKR0bOacyJWsBg3YzEsghrM46E8Fux+zoyiU42D3YWHS8iOCojAiyaiMXTZ55sPRWsFs6XGTiGEAuOpJOgHNbnvGx8CMuFwpxcg/wCpMdPoud7Q4oAtigw0bSKpsaYok7zTf6UYm0NlzYEt8XK5rx5XtNgqg6Kl6Vu3Z2xtidh8M+Ju5hj0C44rZOMsYvAnDvP/AFITp9F5xRsc2SK/JHlXM6JTmmq4L1TvZ3xj4mDxcUmHqy8nVvcLH2ngH4KQMc5r2vbma9u4hKlAox6iEnSZjualPbruVt7DRKQ4VaRJFsZFZzUutQnuCWW04dUlodFlcjzeqlgHiuBr1FoyBm62hr8XU0LQUMsB0INkuI6ZSkPa0XT79FcfEdSJHUehVR4AJANoJKhkHfYmL83dSb5Loho7uiN/Mlrga3uKN8kJvXRGR+5CR1QMNDBl6owG8yua1xH5VIHNo0RIWyWgWglHnYmNB5Jcop7LRdGLkcwHMSDVJzZNNSUuOvE1v6qyDzOndMiJkyLjdq7OfoiZ4dm81Jgotq9/VRUdeVr7TEhVnACzluuqawKGBmX4X5kxgTIoXJjY22rcbBwSo6NUKoL0ux9iCXw58VKxkYHiGM/EWDiqYRIs2VQVsbsjDR7MgbtPGXmIqCIb3dT0VPF4uXFvt9NYDbY26Nb6Kdo412OxTpN0bfLG35WqMDhpMXiYsPCLkkcGtT0QpNvylyKDVOVeu/4FxwBrFYc+hXmJI3RSPjeKcwlrhyIWxlGXDNkpR5RXLLOg1PBcYJK/lu+iu4CJ0k5DGOc+tA0WVq/4VtAixgcR/wDWUdR7Yt5JJ0kedhlxGDkzxZmHiCNHDkVo4tsW28G1+GAjxOHbRhG4jorz9k48212BxBB/7ZXns8uBxhfES18biKP9igkl07CjcndU0ZcjCCQRu4FVpGUV6zaGzmbRazG4aSNhmbfhnS3caXmZmZSWkU4Gip5xouwZlNfJReNdyVXmHdWXGnWEj8w7qZoui9hThu780LWNL3FxbQPE0muGjf6kMYDpHtNUeaCtxiexEpaW0HtB5h5VN7AL84P+quSxR1vazrrqqsjWgaPBN7qQTGY2uitENHd1LgKUxDR3dcQUnoo7FGkBrqmHsgcSgYaLDW2fhHa1OnyKKHBhB7oqGujgiQthAdCEqX42WmDMOaCbVzO6J8GR5HM/mDurAdlAsE9ikx1m63vVoGgTZvumRQmbIbLqCA7TqnMmHyvr+pLjlreH33TGSACqd11TYiZfsMEr7OQuA5HVFGNUbJ28A/6hE0sN00g3zTV+4hv4HwheqlxBHs7FI9jRNN+CHgalgXmsHE+eZkUQt7zQC9Dttggwmz8O1zXBjHWW7ibVMODn6inKKMti9j/8f7PEmLlxzx5YRlZfzH/0vHR6nTVfV/Z7CDZmx4Yn6Oy+JIep1KzLKoV7NgrkabcVEcS7DB48ZrA8t5ArwXttgPdtq+8MbUeIGb/yG9Rs7bef2tOLc6op3mLf+XcF6b2swXv2yJMguWH8RnpvH0S4L7U18hSf3YP4K/sDhY49mSYrKPFlkIzcQBwVzantRgNnYt2Gm8Z0jKzZG2AvP+xe3IMNG7A4uQRhzs0b3aDXeCvRbQ2FszakhnniuRw1kjfRKHIksjc+Asfk8aUOTMm9uNntY4xw4h760BAAteD2jhcYWf4hiIHNjxDi4O4ale2n9jYYHjEYF/iuYb8DEatf0sK3i/C2lsWYOZla6I2wj4HDh6FQav6gtLKH243Fum/R0NLoHqIyc5U0tjw2xZQcFiWFge+D8WK+BXm5yXuc528myt3YB/jJG3QdC4G1j42B+HldFKKcOXFdWfBy8NLLJGfK0jfxSTvCsPBJrekubTqUzOlFinDRvddEWiV1g3ehulxG41x5qYmgOfI6/KeFIOxnQvF2a81jlmtUnBXJZiHHw3GuoCqvJcSTvSp02Ox2kJh3O1rVS7+pdF8Lu653ZK6HdiiBzSyBzTD2QOBS2MiWNBrlcPVEC39yENO7MD6rgK3o0LYYPVBL8TO6MBBNvZ3WvgyPJYivxNDSstcev1Krw/H/AKqy3pv9U2IifIxu4Em64WUzw2u5ZuJs6pYDqNPNnuiY592ZCNNLTUxDXocIRZp7QOtprIxX8xn1VcSPO9xKYxMTQuSfsv4Gd+GxEc0dZmGxa3drPZNs/A4iKMMa4OBaOBu15uIr0WBjfi9gzxBpLoX54zz5hUQexBnSTUh/sngfftrxBwuOL8R/puH1X0fE43C4Vo97mjja/QB5q18/9ldt4HZMExnZK6aRw1Y3QNCr+0e127XxrZI2ubDG3Kxrt/UoZRc5b8GqXituT3QxmwLBEmBsbiAFoYfGYfFsc7DyslZuJabC+QZgtz2W23FsmWduIDzDIAfILpwWSw7bM2OR3uiNp7HxDNtT4LCxF++RguvKoh2ft/Cu/h4sVGR8j9P7rR2l7S4R+Mw2NwTJDNGCx7XtoOYequRe1+zy25GzsPLLag1mp12KS+1jUo1/Wy7SabR5IP7k/GRvbFkxrdmxDabrxOubnXC+q8p7RbfjgGPwGEafFklIc/g0Ea11U7S9smeE5mAifnIoSSaAei8ZI9z3Oe4kucbJPEpWl0uTM3k1Ea3tIp1GphiiseCV9NmhsQN8TEySC42Qmx3WZj8R7zMXhuVtBrW8gFqRtdhdhyyUc2IcB2asOU7115vajj4UpTlL+hXfYOm9JOrhaa82k/mU0joRAduaOvJDC4tlNVrzRO/L3QwgGQ77G6qQdjFwNe5pFivsqU0oIIbfqArUnjX5A3KedKlJG5oLnV6FBKxmNIrx/Ce65wUx/Ce6gpHRT2LKWU0pRQMZEeMvIoxl6oQG9UTQL0KJC2EK5lBNvZ3RgIJxWTui6BjyOjNP0Fqy17hqIyOtlVoj59eIVoE1WW/QpkRU+Q2TAfkP+Yo2yNoB0d1+4pTSeMI+iNrqd/KG7dSNCmMDgdzaTGFLbI2wfDb2R5wbpgb2TEKZYYVt7L2ozDRNjmjc4MfnaWurU8+awI3UnMeE6EqJsuNTVM2dowsjeMRh9cPNq08jyVF8zYxbiAlf41HgYJYZW+NG5t+He4ryWKxuIxTi+Qk3oANw6IcupjDjkLTaOeTaXC79noMRt+GN5ZDG6Z37dyrSe0EumSNrXHe0jNX9l59rpNaOQc9ylj8h8wsHmonq8j7OnHQ4Y9Wejg2+czW4iKr3uar0O1MLMS0SU4cxvXizIbOUlSJHXZ06oo6ya53Mn9PxvjY9z48bjQeFawGFOLm8xyws1kfyC+fe8SCqe7TqvS7J2zK7BPws0oEYIPfoqMWqjN0yLUaGeOFwZ6PaO0IHxyx4Zr6fQ8x0AHILEkKLxGvFtcCDxCS912mylYjFiUFSFvKTfmTC6g4JXFIbKoog/l7qINXu/wBlx/KdN/JRCbcW113Wh7GVsFLI1ttdY7NCpv8ADo5c3S1dkZbSCHV0aqUjC0nQ0OaCQeOhEfwnuuNqY/gPdQUroo7ANpbrTD6pZpAxiHgm1I0CgHeiG9EhbCBS59ze6YAlz7m91r4MjyNj1entYa+N30KrR/EFZa9nzfYooi5nNc7mfqja48z9VDDHr5h/lUtDNbea4aI0wGg2lNbrdcEpoZ85+iIGro6I0xbQ9rw1pJFrKx2PcX+HG45eJHFXMTKIoHuJ4LCeaN80vNkaVIdpsSbcmE6VxBBJ36ApYuqOl8SigilnkyQxue48Gi1sYT2bx2IaTJkjbxJNqaMJz/SrK55MeL9ToxcwzWdQgc4uNlek/wCH4YjUkj5CORoKP8MwjB/KBPVxTP4bJ2K/jcXW55wEjUKSSd5W5LhcM0aQM+6oysgB/kt9CR/qglha7GQzqXCKCZE/LvuuItMdHEdwc31tKdGQDlOYdEumhtqSNXZ2JDcR4bXExvG53ArTcdLXmsK4tlbr0W+x5dE0neQCrMM7jRz9TjSlaJc6ygvzKSaN0gvzJjYpI535VEYDg4WbvgFBdZauiabJrQ9ENh1sc6Kt5kVV92QbT5WPJJANKu5BIZACP4PVQVMfweqgoOhvYDvRLcmGktyBjIjwiG5R4Uo+Qqcso/ID2KOmL2CCDEfCD1RAvG+NynMCKc0+oXujFs7FtlFdeaMSN5qW+FyH0TGtiPALUmY2vQIlbzRiRvNG2OM8AiETPlCNJi3KIAlbzRtmaOKMRM+UIhEz5QiSYDlEpbRkDsPQ5qjhcO7F4lkMemY6nkOJWhtNgbAC0VTlPswzNi5XVuZX1P8A6SZR8sqiyiE/DC5I9Fs7BxYaIRQs04ni48ytkYTEeAXNa0CuLgCsTF7Tbs94ijD3TuF5Ym24D/RVT7QNDHeO3HROB0vEkX/+KVrzQhsjlrTZcr8n2XMSHMJzghUJHApP+MNm+Ccuv8k4o/5gl+8tc6qynkUDyxlwNhgnHlC8Q7QrOlOquzu3pDYWBnjYgkRk0xg3yHpyHVTT3LcSpFRrXPNMaXHoFxa+M+Zpb3TZsS5wyCo2DdHHoPXmk5wGm2v6G9Pop/KNlahOrOc0Zmkfm/utlsoygHfSy4wC6G9xctrwmfKFTiXNEmoktkyuZh1QGUKw6JvIJbo2cgmNMTFxEeK0G9VzZw27F90ZazkEBEfRBuMXiwX4gOFZQOySZAmkM5fZCQODCfRC7DjSIZ8CgqTn4MKGpDub91gQBQOThBO7c37JzdlY54BETqJqzQWeEnwjfOEeWjYwkzY2ZJ8LB5Bp4kRt3chA+TDtaxzsNC7MLLWOILU12IxMEjPeMU57D+k8OK6bGMdAQyWVzzwextH1V1pKjmJNu65+WV82Dcb8CRo/a+0QZgHNPmna7hoCF3vjnG3wwuP9FKfeYyKOEhvmLCFNBNS6v+4JgwmmWd2/izcudhYALbOx3TKUYmwxJzYWv6Xlc1+FO+OQdnWvfj8Hrl8/4FjCx3QfGfspGE0NFunJybWEO58o7gFQGw2fxHAcPKveKPeUmSzAyOjc9oFNNHzIHwPjjLzuHVaGDAGFk8Pz07joqGLeCxwa0N7FFKKSsXCcpSaM7aWuDceoVj2SjzHEO/pH90qdvi4V7OJGndX/AGNZ/DTuPGSvsp0v5yZa3/55L5N2KOHDukkDGl0htxIslZ21nxYllPij03ENAP2TsZMWEsd5Xcjp69liyYxsxLYYnyAGs5OUE9EWXPGCpntNosmaa8TKxOFYCcorqFWJkhoONs4ELRxMnhSFk0Toz11S44w+QNABa868lzlJTdwOvkxPDHxy8o7N4kYceWqVO5882SPUtFXejG8v91o47AvweHY8tprxbeyq4RrXuLdGtHIbyj1M3CNC/p2COoyfBW93I0br1pLdCRvXopdnYiLBNxXuzxC+w17gQHVvAPE6hZMxa4GhRG8KPHlUtjtav6e8KtgYeO/dz1JWrE3xJMpJWdgSSWg/lBpaOEP4+vJdjFVI+S1F2yycCdDbKPEuQnAi/iYdeGqu4F0nhGg3IDqaFo5HtY0+cjpmCo8UyPzaXNmeNn7xevINKS+CONxBv6K47GMBsMeTzL0l2IjJsYdnqSVnjE1Tm+UVssQ/K4+qj8PhEPUqx70WghsUQv8AalePIHW0gHoELoYvJ8/7Apx+CEejV2Wfgwj0pS7EzEk+I6zySnSPO9zj6rLQSTGOw+IAJfoOrkiVhZlzPDrF6G6XE3vQFC2hkUzbbiI5o6fJF4vFnu3HuFLmw0HD3Z16EeC5tLOw5/ixqRqdQ7L91ovbjPDDIJnAZsxBmaR0TlJyVkjhGDq+REzoIXAe7wydWFwSzNhyP+UA7PKsvG0wcrnh2vBzSl4n36JtTgVdflP9ljkuv9BKL7/2yuXwG8sThp83FLCGySTzUpdjUqCtcChUrxhrbN1wklb73LOxejX2K6LQ2a/Jg5TZBv0Wbi5TI1xNeiZN/ghGNP7jKck4gja43qa0Wt7MuF4iKIgsOV7Tu33d/RYmIbmZHe4PFrW9mJ2OxWIDWBv4YPfzf+1Epv7yXR1vtRembrc9MMGyeNzZQ+ZtatO6uw4Lz+K2ZLg5hJhcr2NNhmY6eh/3Wlituy7NkLYHOa57S1xaasHeCqzcYMRHnJ0KZm+3luHYWjjqNIlqE6Rj7Xdj9rYoz4zM6U73E6nueK0tjbGEcIfK3hbU2MxueMw0vVb0uL98JmDQ1tBrQBQAAoV9F7T6eMBX1DX5NQ7fZge0UebCN/a3ReZY0NdZ52NaXstsRh+BBPULxcz9Wt+UUUnXwbaop+iZYxjPy6o1v8RkOGERkeQNwsGljzA5y43Z5lGyUgJcryVz8WFQdo72r10tTFRk+CGTPgaXMo2aNrYwRuflosNgzMc3m5oH3W3gv5/oupgbbPmNVFI0sFixFljfHE5t6ucLpXZjh82eLI++AZosnDgukGmYDeFZfCAaeZgOADCFdF7HKnFXQ/ExMlHiOhquTgEn3eENLvDj0HGVJMLeLZz6Lvd4/wBGf4dN29eb+DIqlV/9/cmWGNrDTsPqODrKrPhiaB/EMN8gV3u010IykOBaSDvG9Lk/gogvTJlaxvwSZ9eVJRUlRRO4FLY1bAoSmeG87mO+hQvY5nxtLe4pZQaaLeGGeV8RByyEjyszOsclrU3DYIl0Y8mrfFwe/lZWPCA+YR52xHMT4pvT6J/hOfBbtoMI3ZC5xXnbAVK2MZion3nbhWWSf5PNIdOxj3ARxSC9CWkIThmBzQcVHRGpo6Kfdosgd73FZNVRR3WwFKW9ne8MOb+Hi176KBNHpcDNBrqdVBhjG7ERnta4wxgX7ww9ACvbmfj/ANZJkYd0TRpW9LtEWMF1K09ggOh32sdhJLo0sBXu78wBF8VQxhFPpob0Cu4F7BhZGygZSdbVDF5AHiP4eCKT/EXjX8xlduopWdkXBjg4EAG2kHqP7aKrGrAc5r2OYxpIcLJOoCllFtqS6OjiyJRlCT5RobTbEMrsS2gR5XXp2tUxjYWtDIiDyDdVpyNbicO6N4zCrrpxWfszFx7NkdgsY1rS03HNW9p3WU2UUpXxZOsk5Y3Hd10aOC2bPNA/FYt7YIWVUZP4knYcBzJV07Rw7SImloAFADkubiM48rg4HkbWLtXDYCH+JlldHJdsjidRtNl+CtEsGssvGX+C7tfasfuzYxVNB9SV5Jwe5xOU+Y2hdi5JHOJY11cSErxXPdZNEcBuUGbM8j3Otp9OsK27GteGktfYrS0zyOFhzT6qrdKGaku5f3Sii2XMM1pm8psNsnutLBH8c9ln4KPKzPe8VXqr2CP457KzEqSOfndtlzDvyTMdZFHgtgyGck+JRGgLnLIwbQ6W84YQLBKuTsxgHmkBA3UylZBujm5UnLmiJZXtBiqyDvvRJc+Zx3M9XKZop5WgSStI3jyqpJh3MYHb7NUAdFkmzYRjRYDpqyfhaG7Lkh+IfHKfLHmaeAsJDmkb2kdwgKW5eh6h7HnGSkV5AL4NC52PxBIOcAgUKaFWUIbfIzxVUWDjcSRXjOpV3yPkNve53cqChKxyb5NjCK4RYbK+GXxI3U8ONFamD8SfDsOd+lk/iNbrfVZDvjP9RTsHijhtMkbmuIJzszV2Wp0BKNovyxieTI8vIHORqqvwbjNkicwNJoZnjkr5lE+Xwonm9W1C1tqHAiN7JIZNT+0Im01vyAk4yqPBlmFwzW5mhr4kBGVxBINclc93ia83E7KOcgUCODQ+EK6yrPF0F5qyoutWcsQJ8ke7TzqCYs3wRj/yWUb5fA/Aguwz/JnGbdap47K3MGx5NN12ruDe3wpQKAvQNWXOTlfZJ7rZv8UBjV5GBGdExrzSRGdNU1qXFlEkbeDfmgZI3hvQbQwcWKYBIKH5Hje0/wCyp7JxXh4iTDyHyuNt78QtloHwn0KOLU4i5KWOVnl5tlYuAnwxIW/NHbh9lRexwcRLKA7jmBXrps0ZJhdlcOSo4raWJdlbiW5sugc4A/ff90ieKJRDPO+LMEOhaPK8d+aryNYTbHCuy0Jsbh3Odnw7M3Hy0qjgx/mHlHKlPJJcMsjKT5VCAyzVk9gnRszPDANBqVBIaPKNeasYYZGu5nf/ALLYRtgzl4osMGVjW8gnYI/jnskWm4E/jHsqovdEUl+LLsDiCQBd7+i0pMS+SPIXuJA3l9LLiJALrIFb+fRE6SAsIEJDq0OZUxlSI5w8mX2Euka0XXLxQiOd1nzVy8ULGtRaGM2mHLEmtjUlYXt1DiDW+QITg4iQ0RmzuuULMtRa95r0eWN+yxJhX2SwANzULeFXeC1xad4NFRaG0ttDopo5QVygoQ0NJ85/qUNeWxkCvMKP1XXkJc6wbzM00KW55c4uO8m16zErLjMSI4Gs8Nsjt+ck23oikxLn/DhY28dGlU45nxhwY6r3onYmVxBdI4kaL1mKIx4kkeXGMi+AC4QSkAiM0UkzPO97vquzuPFx9Vtrs94voY9jo6ztq9yC12V7vyuPoVIhlO6N30Wfse/dlvBve2Jxjy3fEqnii45y/erMXiRwuZ4ep4khU5mPDHZiPqvSujIV5CQfw1DXkcUOam0uBvcEqylIZZJzWQ4GwQt7ZmOGJZ4chAmbv69VgtGi4F0bw+Mlr27iEmGVwlfRRkwLJBLtHrTGJRyd/dVMZgC2EusHoEGztotxLQ19NlA1HPqE/FYkCNwJXQjKMo2cicZwlR4rEAieS9+Y/wB0fwsAPIIsWwyY+VsYvM8kDvqr4w8MFySnMeF7gua9mdmKtFGBmZxc7c37lWLHDQKvPiDJIS3QcFDZiPi1COE0lQvJjbdlm0/An8Y9lVY7P8GvZNwjssxvTunRe5POL8WauFYyVha9zhruCe7Axb2ufXcKkKbGC2WPNfPVNL5y2y+I0OaoTiuSRqb2iM9yZr5n9NAhODYGg55OvlS889Dyxm+qkSYhorwgR3RXH0BU12S7BsANSuvqwoW4RhaSZgD1YVBmnJH4TgBvAJ1SjLiBdZwOSy4+gkp+wzho8waMTHu3mxSh2Fa0/wDMwnQnQqs4uJJcDZ6Ib6IPJehqjL2WBhgQ38eG3ECs25QMMXXUkWhI+JV7UEobQdM//9k=" width="256" height="256" alt="أيمن أبوزيد" decoding="async"></div></div>
+    <h1>أيمن أبوزيد (الامبراطور)</h1>
+    <div class="tag" id="tag" aria-hidden="true"></div>
+  </header>
+  <div class="bio reveal" id="bio"><p>الاسم: أيمن أبوزيد من الإسكندرية – مصر.<br>
+  <span>الاهتمامات: التطور التكنولوجي، الاختراق الأخلاقي.<br>الأمن السيبراني، أمن المعلومات، تطوير برمجيات بلغة PY &amp; HTML &amp; JS</span></p></div>
+  <div class="actions reveal" id="ac">
+    <button class="act" data-f="مشاريعي|https://alambrator100k.github.io/My-projects/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg> مشاريعي</button>
+    <button class="act" data-f="طلب خدمة إلكترونية|https://alambrator100k.github.io/Services/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg> طلب خدمة</button>
+    <a class="act" href="https://wa.me/qr/ZXYW3OTCX35TO1" target="_blank" rel="noopener"><svg class="i b" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> واتساب</a>
+    <a class="act" href="https://t.me/A_S_10k" target="_blank" rel="noopener"><svg class="i b" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> تلجرام</a>
+  </div>
+  <div class="orbit reveal" id="ob"><div class="ring"></div><div class="core"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div class="spinner" id="sp"></div></div>
+  <p class="meta reveal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> الزيارات: <b id="vc">0</b></p>
+  <section class="box reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg> أضف تعليق</h3>
+    <form id="cf"><textarea name="comment" required placeholder="اكتب تعليقك هنا..."></textarea><button class="send" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg> إرسال</button></form></section>
+  <section class="box reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg> التعليقات</h3><div id="cl"></div></section>
+</main>
 <!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var THEMES=[['night','ليلي','#0d1514','#5eead4'],['amber','عنبر','#16120d','#f0b36b'],['sea','بحر','#0a121c','#6cb6ff'],['violet','بنفسج','#120f1c','#b6a1ff'],['paper','ورق','#f3efe6','#0f766e'],['ink','حبر','#050505','#e8e8e8'],['cyber','نيون','#0b0713','#22d3ee'],['sunset','غروب','#150d10','#fb7185']];
+var FX=[['rain','أكواد'],['net','شبكة'],['stars','نجوم'],['off','بدون']];
+var st={theme:'night',fx:'rain',still:false};
+try{var o=JSON.parse(localStorage.getItem('as2')||'{}');for(var k in o)if(k in st)st[k]=o[k]}catch(e){}
+var mq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(mq&&!localStorage.getItem('as2'))st.still=true;
+function save(){try{localStorage.setItem('as2',JSON.stringify(st))}catch(e){}}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},1800)}
+/* menu */
+var pn=$('pn'),mb=$('mb');
+function menu(open){pn.classList.toggle('open',open);mb.setAttribute('aria-expanded',open)}
+mb.onclick=function(e){e.stopPropagation();menu(!pn.classList.contains('open'))};
+document.addEventListener('click',function(e){if(!pn.contains(e.target))menu(false)});
+THEMES.forEach(function(t){var b=document.createElement('button');b.className='sw';b.dataset.t=t[0];b.style.background=t[2];b.style.color=t[0]=='paper'?'#24302e':'#e6efed';b.innerHTML='<i style="background:'+t[3]+'"></i>'+t[1];b.onclick=function(e){var x=e.clientX,y=e.clientY;menu(false);if(!document.startViewTransition||st.still){setTheme(t[0]);return}var r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));var vt=document.startViewTransition(function(){setTheme(t[0])});vt.ready.then(function(){document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){})};$('themes').appendChild(b)});
+function setTheme(t){st.theme=t;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=css('--bg');[].forEach.call(document.querySelectorAll('.sw'),function(b){b.setAttribute('aria-pressed',b.dataset.t==t)});save();bgInit()}
+$('fxb').onclick=function(){var i=(FX.findIndex(function(f){return f[0]==st.fx})+1)%FX.length;st.fx=FX[i][0];save();lab();bgInit();menu(false)};
+$('mot').onclick=function(){st.still=!st.still;save();lab();document.body.classList.toggle('still',st.still);bgInit();menu(false)};
+function lab(){$('fxl').textContent=FX.find(function(f){return f[0]==st.fx})[1];$('mol').textContent=st.still?'متوقفة':'شغالة'}
+/* background effect */
+var bg=$('bg'),bx=bg.getContext('2d'),W,H,raf=0,P=[],cols=[];
+var G='01{}<>/;=+$#&%ABCDEF'.split('');
+var TK=[['import','#c586c0'],['def','#569cd6'],['class','#569cd6'],['return','#c586c0'],['const','#569cd6'],['async','#569cd6'],['await','#c586c0'],['if','#c586c0'],['for','#c586c0'],['while','#c586c0'],['self','#9cdcfe'],['print','#dcdcaa'],['exploit()','#dcdcaa'],['scan(','#dcdcaa'],['fetch(','#dcdcaa'],['"root"','#ce9178'],['"0.0.0.0"','#ce9178'],['"AS"','#ce9178'],['"/bin/sh"','#ce9178'],['0x41','#b5cea8'],['443','#b5cea8'],['8080','#b5cea8'],['True','#569cd6'],['None','#569cd6'],['socket','#4ec9b0'],['hashlib','#4ec9b0'],['bytes','#4ec9b0'],['# payload','#6a9955'],['// recon','#6a9955'],['<div>','#808080'],['=>','#d4d4d4'],['{','#ffd700'],['}','#ffd700'],['();','#d4d4d4'],[':=','#d4d4d4'],['ssh','#dcdcaa'],['key','#9cdcfe'],['host','#9cdcfe'],['sudo','#dcdcaa'],['nmap','#dcdcaa']];
+function tk(){return TK[Math.random()*TK.length|0]}
+function size(){var d=Math.min(devicePixelRatio||1,1.5);W=bg.width=innerWidth*d/ (innerWidth>700?1:1);H=bg.height=innerHeight*d;bx.setTransform(1,0,0,1,0,0)}
+function bgInit(){cancelAnimationFrame(raf);size();bx.clearRect(0,0,W,H);if(st.fx=='off')return;
+ var s=W/innerWidth,pc=css('--p');
+ if(st.fx=='rain'){var f=16*s;cols=Array.from({length:Math.ceil(W/f/1.6)},function(){return Math.random()*H/f});
+  var fr=0;(function loop(){if(!st.still||fr==0){fr++;bx.fillStyle=css('--bg');bx.globalAlpha=.14;bx.fillRect(0,0,W,H);bx.globalAlpha=.8;bx.font=f+'px monospace';
+  if(fr%2==0)cols.forEach(function(y,i){var k=tk();bx.fillStyle=k[1];bx.fillText(k[0].charAt(0),i*f*1.6,y*f);cols[i]=(y*f>H&&Math.random()>.97)?0:y+1})}
+  if(!st.still)raf=requestAnimationFrame(loop)})()}
+ else if(st.fx=='net'){var n=Math.min(46,Math.round(innerWidth*innerHeight/26000));P=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4*s,vy:(Math.random()-.5)*.4*s}});
+  (function loop(){bx.clearRect(0,0,W,H);bx.fillStyle=pc;bx.strokeStyle=pc;var md=110*s;
+  for(var i=0;i<P.length;i++){var p=P[i];if(!st.still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  bx.globalAlpha=.8;bx.beginPath();bx.arc(p.x,p.y,1.6*s,0,6.3);bx.fill();
+  for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<md*md){bx.globalAlpha=(1-Math.sqrt(d)/md)*.35;bx.beginPath();bx.moveTo(p.x,p.y);bx.lineTo(q.x,q.y);bx.stroke()}}}
+  if(!st.still)raf=requestAnimationFrame(loop)})()}
+ else{P=Array.from({length:70},function(){return{x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.4+.4)*s,t:Math.random()*6,v:Math.random()*.02+.005}});
+  (function loop(){bx.clearRect(0,0,W,H);bx.fillStyle=pc;P.forEach(function(p){if(!st.still)p.t+=p.v;bx.globalAlpha=.25+.55*Math.abs(Math.sin(p.t));bx.beginPath();bx.arc(p.x,p.y,p.r,0,6.3);bx.fill()});
+  if(!st.still)raf=requestAnimationFrame(loop)})()}}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(bgInit,300)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else bgInit()});
+/* orbit icons */
+var IC=[{"n": "يوتيوب", "c": "#ff4d4d", "u": "https://youtube.com/@alambrator_as?si=AxHk4jU5pw-KGo-R", "s": "<svg class=\"i b\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg>"}, {"n": "قناة واتساب", "c": "#25d366", "u": "https://whatsapp.com/channel/0029Vasyo14F6sn0brA3PY0T", "s": "<svg class=\"i b\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>"}, {"n": "جيت هب", "c": "#c9d1d9", "u": "https://github.com/Alambrator100k", "s": "<svg class=\"i b\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/></svg>"}, {"n": "بوت تلجرام", "c": "#2aabee", "u": "https://t.me/as_bot_as", "s": "<svg class=\"i b\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/></svg>"}, {"n": "المدونة", "c": "#ff9800", "u": "https://alambratoras.blogspot.com/?m=1", "s": "<svg class=\"i b\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21.976 24H2.026C.9 24 0 23.1 0 21.976V2.026C0 .9.9 0 2.025 0H22.05C23.1 0 24 .9 24 2.025v19.95C24 23.1 23.1 24 21.976 24zM12 3.975H9c-2.775 0-5.025 2.25-5.025 5.025v6c0 2.774 2.25 5.024 5.025 5.024h6c2.774 0 5.024-2.25 5.024-5.024v-3.975c0-.6-.45-1.05-1.05-1.05H18c-.524 0-.976-.45-.976-.976 0-2.776-2.25-5.026-5.024-5.026zm3.074 12H9c-.525 0-.975-.45-.975-.975s.45-.976.975-.976h6.074c.526 0 .977.45.977.976s-.45.976-.975.976zm-2.55-7.95c.527 0 .976.45.976.975s-.45.975-.975.975h-3.6c-.525 0-.976-.45-.976-.975s.45-.975.975-.975h3.6z\"/></svg>"}];
+var sp=$('sp');IC.forEach(function(d,i){var n=IC.length,w=$('ob').offsetWidth||320,sz=Math.round(Math.min(w*.17,58));
+ var s=document.createElement('div');s.className='slot';s.style.setProperty('--a',(i*360/n)+'deg');s.style.setProperty('--rad',(w*.38)+'px');s.style.setProperty('--sz',sz+'px');
+ s.innerHTML='<a href="'+d.u+'" target="_blank" rel="noopener" aria-label="'+d.n+'" style="--c:'+d.c+';--d:-'+(i*.7)+'s">'+d.s+'</a>';sp.appendChild(s)});
+/* spotlight + tilt */
+[].forEach.call(document.querySelectorAll('.act,.bio'),function(e){e.addEventListener('pointermove',function(ev){var r=e.getBoundingClientRect();e.style.setProperty('--mx',ev.clientX-r.left+'px');e.style.setProperty('--my',ev.clientY-r.top+'px')})});
+var av=document.querySelector('.avatar');if(matchMedia('(pointer:fine)').matches)document.addEventListener('pointermove',function(e){if(st.still)return;var x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*-10;av.style.transform='perspective(500px) rotateY('+x+'deg) rotateX('+y+'deg)'});
+if(matchMedia('(pointer:fine)').matches)[].forEach.call(document.querySelectorAll('.act'),function(e){e.addEventListener('pointermove',function(ev){if(st.still)return;var r=e.getBoundingClientRect(),x=(ev.clientX-r.left-r.width/2)*.12,y=(ev.clientY-r.top-r.height/2)*.25;e.style.transform='translate('+x+'px,'+(y-3)+'px)'});e.addEventListener('pointerleave',function(){e.style.transform=''})});
+/* typed tagline */
+(function(){var L=['Python','HTML','JavaScript'],i=0,j=0,del=false,el=$('tag');if(st.still){el.textContent=L[0];return}
+(function tick(){var s=L[i];el.textContent=s.slice(0,j);if(!del&&j<s.length){j++;setTimeout(tick,70)}else if(!del){del=true;setTimeout(tick,1400)}else if(j>0){j--;setTimeout(tick,30)}else{del=false;i=(i+1)%L.length;setTimeout(tick,300)}})()})();
+/* visits */
+try{var v=+(localStorage.getItem('visits')||0)+1;localStorage.setItem('visits',v);$('vc').textContent=v}catch(e){}
+/* comments */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var lastId=0;
+function loadC(){var d=$('cl'),a=[];try{a=JSON.parse(localStorage.getItem('comments')||'[]')}catch(e){}
+ if(!a.length){d.innerHTML='<div class="empty">لا توجد تعليقات</div>';return}
+ lastId=a.reduce(function(m,c){return Math.max(m,c.id||0)},0);
+ d.innerHTML=a.map(function(c){return '<div class="c"><small>'+esc(c.date)+'</small>'+esc(c.text)+(c.replies||[]).map(function(r){return '<div class="c r"><small>'+esc(r.date)+'</small>'+esc(r.text)+'</div>'}).join('')+'</div>'}).join('')}
+$('cf').addEventListener('submit',async function(e){e.preventDefault();var t=this.comment.value.trim();if(!t)return;var date=new Date().toLocaleString('ar-EG');lastId++;
+ try{await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'b5758428-ad23-4c5c-9f07-d4da8838141c',subject:'تعليق جديد (ID: '+lastId+') - موقع AS',from_name:'ALAMBRATOR - AS',message:t+'\n\n'+date})})}catch(x){}
+ var a=[];try{a=JSON.parse(localStorage.getItem('comments')||'[]')}catch(x){}a.push({id:lastId,text:t,date:date,replies:[]});localStorage.setItem('comments',JSON.stringify(a));this.comment.value='';loadC();toast('تم الإرسال')});
+/* frame */
+function openF(t,u){$('ft').textContent=t;$('fi').src=u;$('frame').classList.add('open');document.body.style.overflow='hidden'}
+function closeF(){$('frame').classList.remove('open');$('fi').src='about:blank';document.body.style.overflow=''}
+$('fc').onclick=closeF;[].forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){var p=b.dataset.f.split('|');openF(p[0],p[1])}});
+/* intro: code rain gathers into the page in ~3s */
+var ic=$('intro'),ix=ic.getContext('2d'),done=false;
+function finish(){if(done)return;done=true;ic.classList.add('out');$('skip').style.opacity=0;document.body.classList.add('ready');setTimeout(function(){ic.remove();$('skip').remove()},700);bgInit()}
+function intro(){
+ if(st.still){finish();return}
+ var d=Math.min(devicePixelRatio||1,1.5),w=ic.width=innerWidth*d,h=ic.height=innerHeight*d;
+ var els=['hd','bio','ac','ob'].map(function(i){return $(i)});var T=[];
+ els.forEach(function(el){var r=el.getBoundingClientRect(),n=Math.round(Math.min(26,r.width*r.height/5200));
+  for(var i=0;i<n;i++)T.push({x:(r.left+r.width*(.1+Math.random()*.8))*d,y:(r.top+Math.random()*r.height)*d})});
+ var f=13*d,N=Math.max(T.length,70),A=[];
+ for(var i=0;i<N;i++){var t=T[i%T.length],k=tk();A.push({x:(Math.random()*.9+.05)*w,y:-Math.random()*h*.9,sp:(5+Math.random()*8)*d,tx:t.x,ty:t.y,ch:k[0],c:k[1]})}
+ var t0=performance.now(),RAIN=1300,GATH=1000,gut=26*d,tab=30*d;
+ function chrome(a){ix.globalAlpha=a;ix.fillStyle='#16161a';ix.fillRect(0,0,w,tab);ix.fillStyle='#0e0e10';ix.fillRect(10*d,4*d,86*d,tab-4*d);ix.fillStyle='#4ec9b0';ix.font=11*d+'px monospace';ix.textAlign='left';ix.fillText('as.py',22*d,19*d);
+  ix.fillStyle='#16161a';ix.fillRect(0,tab,gut,h);ix.fillStyle='#5a5a62';ix.textAlign='right';ix.font=10*d+'px monospace';for(var y=tab+18*d,n=1;y<h;y+=18*d,n++)ix.fillText(n,gut-6*d,y)}
+ (function loop(now){if(done)return;var t=now-t0;
+  ix.globalAlpha=.3;ix.fillStyle='#0e0e10';ix.fillRect(0,0,w,h);ix.globalAlpha=1;
+  var g=Math.min(Math.max((t-RAIN)/GATH,0),1),e=g*g*(3-2*g);
+  chrome(1-e*.6);
+  ix.font=f+'px Consolas,Menlo,monospace';ix.textAlign='center';
+  A.forEach(function(a){if(t<RAIN){a.y+=a.sp;if(a.y>h){a.y=-20;var k=tk();a.ch=k[0];a.c=k[1]}}
+   else{a.x+=(a.tx-a.x)*.12*e;a.y+=(a.ty-a.y)*.12*e+a.sp*(1-e)*.6}
+   ix.fillStyle=a.c;ix.globalAlpha=t<RAIN?.95:.95-.45*e;ix.fillText(a.ch,a.x,a.y)});
+  ix.globalAlpha=1;
+  if(t>RAIN+GATH-150&&!document.body.classList.contains('ready'))document.body.classList.add('ready');
+  if(t>RAIN+GATH+250){finish();return}
+  requestAnimationFrame(loop)})(t0);
+}
+$('skip').onclick=finish;ic.onclick=finish;
+lab();document.body.classList.toggle('still',st.still);setTheme(st.theme);loadC();
+(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,500)})]):Promise.resolve()).then(function(){requestAnimationFrame(intro)});
+setTimeout(finish,4200);
+})();
+</script>
 </body>
 </html>
